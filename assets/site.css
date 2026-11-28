@@ -710,3 +710,12 @@ svg text:not([fill]){fill:#111}
   .fpanel #questions .in.about{margin-top:0!important;padding-top:0!important;border-top:0!important}
   .fpanel #questions .fnext{grid-column:1 / -1;align-self:end;justify-self:end;width:auto!important}
 }
+
+/* v3.26 (Tracy 2026-11-28: "make the two lines equal length and add a large 6thstar mark on the right side of 'TRUST'
+   so it is very clear what this page is at a glance"). The mark is the PNG whole, never redrawn; this is the one place
+   it is larger than 72 px. The opening paragraph's lines are balanced. */
+.hrow{display:flex;align-items:center;gap:28px}
+.hrow h1{margin:0}
+.hero-mark{width:128px;height:128px;flex-shrink:0;display:block}
+.hero2 .sub{text-wrap:balance}
+@media (max-width:700px){.hrow{gap:16px}.hero-mark{width:84px;height:84px}}

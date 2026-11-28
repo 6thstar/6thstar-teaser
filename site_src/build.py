@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.25"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.26"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 
 def head(title, desc):
     return f"""<!doctype html>
@@ -140,8 +140,8 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
 @@FNAV@@
 <div class="fpanel">
 <section class="sec hero2" id="top"><div class="in intro">
-  <h1>Reduce Returns and Build Trust</h1>
-  <p class="for">for Shopify stores</p>
+  <div class="hrow"><div class="htext"><h1>Reduce Returns and Build Trust</h1>
+  <p class="for">for Shopify stores</p></div><img class="hero-mark" src="/assets/6thstar-mark.png" alt="6thSTAR" width="480" height="480"></div>
 </div><div class="in two">
   <div class="words">
     <p class="sub">6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
@@ -150,7 +150,7 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
     </div>
   </div>
   <figure class="shot open hero-shot">
-    <div class="frame"><picture><source media="(max-width:700px)" srcset="/assets/marlow-hero-m.jpg"><img src="/assets/marlow-hero-v2.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample: the photo, the title, the review stars, and the 6thSTAR phrase open under them" width="1200" height="420"></picture>
+    <div class="frame"><picture><source media="(max-width:700px)" srcset="/assets/marlow-hero-m-v2.jpg"><img src="/assets/marlow-hero-v2.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample: the photo, the title, the review stars, and the 6thSTAR phrase open under them" width="1200" height="420"></picture>
     <div class="line-pop">{LINE}</div></div>
     
   </figure>
