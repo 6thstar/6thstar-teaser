@@ -719,3 +719,14 @@ svg text:not([fill]){fill:#111}
 .hero-mark{width:128px;height:128px;flex-shrink:0;display:block}
 .hero2 .sub{text-wrap:balance}
 @media (max-width:700px){.hrow{gap:16px}.hero-mark{width:84px;height:84px}}
+
+/* v3.27 (Tracy 2026-11-28: "make the mark 3x bigger and closer to right justified"): the mark, 300 px (384 = 3x shrank the MARLOW picture until its phrase was 7-9 px) at full
+   size, sits at the panel's right beside the whole opening block (headline, subline, sentence, film button); the MARLOW
+   picture runs full width below. Phones: the mark above the headline, centred. */
+.hrow{justify-content:space-between;align-items:center;gap:40px}
+.htext{min-width:0;flex:1 1 auto}
+.hero-mark{width:clamp(200px,22vw,300px);height:auto;aspect-ratio:1}
+.hero2 .htext .sub{margin-top:28px!important;max-width:760px}
+.hero2 .htext .acts{margin-top:24px}
+.hero2 .two,.fpanel .hero2 .two{grid-template-columns:1fr!important}
+@media (max-width:700px){.hrow{flex-direction:column-reverse;align-items:center;gap:8px}.hero-mark{width:140px}.hero2 .htext .sub{text-align:left}}

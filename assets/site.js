@@ -236,6 +236,7 @@ addEventListener("hashchange", () => setTimeout(fitLines, 0));
       const rc = m.getBoundingClientRect(), w = rc.width / z, h = rc.height / z || 1;
       m.style.setProperty("width", Math.max(300, w * (h - need) / h) + "px", "important");
     }
+    fitLines();   /* v3.27: re-fit the 6thSTAR phrase to the picture's new width, so it is never cut off */
   };
   addEventListener("load", fit); addEventListener("resize", fit); addEventListener("hashchange", () => setTimeout(fit, 0));
   document.querySelectorAll(".fcard,.fnext,[data-film-open]").forEach(a => a.addEventListener("click", () => setTimeout(fit, 50)));

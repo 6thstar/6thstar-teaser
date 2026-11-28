@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.26"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.27"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 
 def head(title, desc):
     return f"""<!doctype html>
@@ -141,14 +141,13 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
 <div class="fpanel">
 <section class="sec hero2" id="top"><div class="in intro">
   <div class="hrow"><div class="htext"><h1>Reduce Returns and Build Trust</h1>
-  <p class="for">for Shopify stores</p></div><img class="hero-mark" src="/assets/6thstar-mark.png" alt="6thSTAR" width="480" height="480"></div>
-</div><div class="in two">
-  <div class="words">
+  <p class="for">for Shopify stores</p>
     <p class="sub">6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">
-      <button class="playlink" type="button" data-film-open data-src="/assets/whole-story-v1-4.mp4" data-poster="/assets/whole-story-poster.jpg" data-vtt="/assets/whole-story-v1-4.vtt">Watch the 30-second film</button>
+      <button class="playlink" type="button" data-film-open data-src="/assets/whole-story-v1-5.mp4" data-poster="/assets/whole-story-poster.jpg" data-vtt="/assets/whole-story-v1-5.vtt">Watch the 30-second film</button>
     </div>
-  </div>
+  </div><img class="hero-mark" src="/assets/6thstar-mark.png" alt="6thSTAR" width="480" height="480"></div>
+</div><div class="in two">
   <figure class="shot open hero-shot">
     <div class="frame"><picture><source media="(max-width:700px)" srcset="/assets/marlow-hero-m-v2.jpg"><img src="/assets/marlow-hero-v2.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample: the photo, the title, the review stars, and the 6thSTAR phrase open under them" width="1200" height="420"></picture>
     <div class="line-pop">{LINE}</div></div>
@@ -211,7 +210,7 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
   <h2>How to install 6thSTAR.</h2>
   <p class="sub">Seven steps, right inside your Shopify admin.</p>
   <div class="film" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v1-4.mp4" data-poster="/assets/how-to-install-poster-v1-1.jpg" data-vtt="/assets/how-to-install-v1-4.vtt">
+       data-src="/assets/how-to-install-v1-5.mp4" data-poster="/assets/how-to-install-poster-v1-1.jpg" data-vtt="/assets/how-to-install-v1-5.vtt">
     <div class="poster"><img class="film-mark" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72"><p>How to install 6thSTAR</p></div>
     <span class="play">Watch how to install</span>
   </div>
