@@ -730,3 +730,7 @@ svg text:not([fill]){fill:#111}
 .hero2 .htext .acts{margin-top:24px}
 .hero2 .two,.fpanel .hero2 .two{grid-template-columns:1fr!important}
 @media (max-width:700px){.hrow{flex-direction:column-reverse;align-items:center;gap:8px}.hero-mark{width:140px}.hero2 .htext .sub{text-align:left}}
+
+/* v3.28 (Tracy 2026-11-28: "intro star much bigger then done"): the mark on the How to install cover is about half the
+   cover's height, as in the films' opening (560 of 1080). The PNG whole, never redrawn. */
+.story-big .poster .film-mark{height:48%!important;width:auto!important;aspect-ratio:1}
