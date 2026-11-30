@@ -743,3 +743,8 @@ svg text:not([fill]){fill:#111}
 .page.legal ul{padding-left:22px;margin:6px 0 10px}
 .page.legal li{margin:4px 0}
 @media (max-width:700px){.page.legal h1:first-child{font-size:28px}.page.legal h1{font-size:21px}}
+
+/* v3.34 (Tracy 2026-11-30, iPhone: "over 100 signals page still not drawing"): Safari collapses an inline drawing with
+   height:auto inside a flexible box to nothing. Each drawing carries its own shape, so it always has a height. */
+.draw{aspect-ratio:320/200;flex-shrink:0}
+.draw.channels{aspect-ratio:520/328}

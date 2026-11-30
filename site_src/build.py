@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.33"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.34"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -67,7 +67,7 @@ def install(cls="btn lg"):
 LINE = "Great trainer… runs a little narrow across the foot…"
 
 # ── Home v2.0: seven sections, dense, words as written (6thSTAR_Website_Script_v2_0). No install button until section 6. ──
-SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" role="img" aria-label="Three sources, your product page, reviews and returns, feeding one point">
+SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Three sources, your product page, reviews and returns, feeding one point">
   <g font-family="Roboto, sans-serif" font-size="15" fill="#333">
     <rect x="8" y="14" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="39" text-anchor="middle">Product page</text>
     <rect x="8" y="80" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="105" text-anchor="middle">Reviews</text>
@@ -79,14 +79,14 @@ SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" role="img" aria-label="
   <circle cx="274" cy="100" r="13" fill="#ff9900"/>
 </svg>"""
 
-POINT_SVG = """<svg class="draw" viewBox="0 0 320 200" role="img" aria-label="The one point: runs a little narrow across the foot">
+POINT_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="The one point: runs a little narrow across the foot">
   <circle cx="40" cy="100" r="13" fill="#ff9900"/>
   <path d="M53 100 L 70 100" stroke="#bdbdbd" stroke-width="1.5"/>
   <rect x="70" y="80" width="244" height="40" rx="12" fill="#fff8ec" stroke="#d9c39b"/>
   <g font-family="Roboto, sans-serif" fill="#111"><text x="82" y="105" font-size="12.5">Runs a little narrow across the foot</text></g>
 </svg>"""
 
-CHANNELS_SVG = """<svg class="draw channels" viewBox="0 36 520 328" role="img" aria-label="The product record in the centre, with lines out to the product page, the description, AI shoppers through Shopify, the open web, Instagram and Gorgias">
+CHANNELS_SVG = """<svg class="draw channels" viewBox="0 36 520 328" width="520" height="328" role="img" aria-label="The product record in the centre, with lines out to the product page, the description, AI shoppers through Shopify, the open web, Instagram and Gorgias">
   <g stroke="#bdbdbd" stroke-width="1.5" fill="none">
     <path d="M260 200 L 92 64"/><path d="M260 200 L 428 64"/><path d="M260 200 L 52 200"/><path d="M260 200 L 468 200"/><path d="M260 200 L 92 336"/><path d="M260 200 L 428 336"/>
   </g>
