@@ -6,7 +6,11 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.28"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.29"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+# Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
+# are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
+# and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
+LEGAL = "1.3"
 
 def head(title, desc):
     return f"""<!doctype html>
@@ -48,7 +52,7 @@ def head(title, desc):
 FOOT = f"""</main>
 <footer class="foot"><div class="in">
   <img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72">
-  <nav><a href="mailto:{CONTACT}">{CONTACT}</a></nav>
+  <nav>{'<a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> ' if LEGAL else ''}<a href="mailto:{CONTACT}">{CONTACT}</a></nav>
   <span class="copy">&copy; 2026 Rosen Group, LLC</span>
   <span class="ver">Version {VERSION[1:]}</span>
 </div></footer>
@@ -343,6 +347,27 @@ PRIVACY = placeholder("6thSTAR privacy", "The 6thSTAR privacy policy.", "Privacy
     f'<p class="lead">The 6thSTAR privacy policy is being finalised. It will be published here, with its version and date, before 6thSTAR is listed.</p>'
     f'<p class="lead">This website sets no cookies and uses no analytics or tracking.</p>'
     f'<p class="lead">Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>')
+def _legal(kind):
+    """The published text, checked: never a draft, never an open [bracket] or a highlighted gap, always the support address."""
+    t = (Path(__file__).parent / "legal" / f"{kind}_v{LEGAL}.html").read_text()
+    for bad in ("DRAFT", "Draft", "<mark", "[", "6thstarsupport", "support@6thstar.us"):
+        if bad in t:
+            raise SystemExit(f"legal/{kind}_v{LEGAL}.html still has {bad!r}: not publishable")
+    if CONTACT not in t:
+        raise SystemExit(f"legal/{kind}_v{LEGAL}.html does not name {CONTACT}")
+    return t
+
+def legal_page(title, desc, body):
+    return head(title, desc) + f"""
+<div class="page legal">
+{body}
+</div>
+""" + FOOT
+
+if LEGAL:
+    TERMS = legal_page("6thSTAR terms of service", "The 6thSTAR Terms of Service and Privacy Policy, version " + LEGAL + ".", _legal("terms"))
+    PRIVACY = legal_page("6thSTAR privacy policy", "The 6thSTAR Privacy Policy, version " + LEGAL + ".", _legal("privacy"))
+
 DEMO = placeholder("6thSTAR demo", "A hands-on 6thSTAR demo.", "The hands-on demo",
     '<p class="lead">Coming soon: try 6thSTAR yourself, on a sample store with made data. No login.</p>')
 
@@ -376,7 +401,7 @@ import datetime
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 _today = datetime.date.today().isoformat()
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in ("", "beta/")) + "</urlset>\n")
+    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in ("", "beta/") + (("terms/", "privacy/") if LEGAL else ())) + "</urlset>\n")
 print("wrote robots.txt, sitemap.xml")
 
 # 404 page for the static site
@@ -385,7 +410,7 @@ print("wrote robots.txt, sitemap.xml")
 
 # the not-found page is never listed by search engines
 # Terms and Privacy are placeholders until their final text (before submission): held back from search and, for now, not linked anywhere (Tracy 2026-11-27: "remove terms and privacy for now")
-for _p in ("terms/index.html", "privacy/index.html"):
+for _p in (() if LEGAL else ("terms/index.html", "privacy/index.html")):
     _f = ROOT / _p
     _f.write_text(_f.read_text().replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1))
 _nf = ROOT / "404.html"
