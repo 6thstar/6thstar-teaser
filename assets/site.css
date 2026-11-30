@@ -188,7 +188,7 @@ body{color:#333;font-size:17.5px}
 .body{margin-top:16px}
 .kicker{font-size:15px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
-@media (min-width:900px){.two{grid-template-columns:1fr 1.15fr;gap:56px}}
+@media (min-width:900px) and (min-height:600px){.two{grid-template-columns:1fr 1.15fr;gap:56px}}
 .acts{margin-top:28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .more{color:#111;text-underline-offset:4px;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;font-weight:400}
 .playlink{display:inline-flex;align-items:center;gap:10px;font:400 17px "Roboto",sans-serif;color:#fff;background:#111;border:0;border-radius:999px;padding:12px 22px 12px 18px;cursor:pointer}
@@ -276,7 +276,7 @@ body{color:#333;font-size:17.5px}
 .steps .pic{height:230px}
 .steps .pic .mini{max-width:300px}
 .sec .faq2{margin-top:88px}
-@media (min-width:900px){.hero2 .two{grid-template-columns:.85fr 1.3fr;gap:48px}}
+@media (min-width:900px) and (min-height:600px){.hero2 .two{grid-template-columns:.85fr 1.3fr;gap:48px}}
 .hero2{padding-bottom:56px}
 @media (max-width:700px){.sec .faq2{margin-top:56px}}
 .steps .pic{height:256px}
@@ -301,7 +301,7 @@ body{color:#333;font-size:17.5px}
 .guide-shot.pair>div{background:#fff}
 .guide-shot.pair img{width:100%}
 .guide-shot.pair p{font-size:14px;color:#555;padding:10px 12px;border-top:1px solid var(--rule)}
-@media (min-width:900px){#story .two{grid-template-columns:1.25fr 1fr}}
+@media (min-width:900px) and (min-height:600px){#story .two{grid-template-columns:1.25fr 1fr}}
 
 /* v2.0.2 (Earl 2026-11-27): the first thing seen is the spot's opening card: the mark, the promise, and where (Shopify) */
 .intro{text-align:center;padding-bottom:40px}
@@ -377,7 +377,7 @@ body{color:#333;font-size:17.5px}
 .top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
 .sec.hero2:first-of-type{padding:64px var(--gutter) 64px}
 .duo{border-top:1px solid var(--rule)}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;
        max-width:calc(var(--max) + 2 * var(--gutter));margin:0 auto;padding:72px var(--gutter)}
   .duo>.sec,.duo>.sec + .sec,.duo>.sec:first-of-type{padding:0;margin:0;border:0;min-height:0;display:block}
@@ -424,7 +424,7 @@ body{color:#333;font-size:17.5px}
    on the image the whole right 2/3 of the page opens with that content"; storyboard approved). From 900 px wide: the left
    third is the cards, the right two thirds shows the chosen section. Under 900 px the sections run down one page. ── */
 .fnav{display:none}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .frames{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2fr);max-width:1560px;margin:0 auto;align-items:start}
   .fnav{display:flex;flex-direction:column;gap:10px;position:sticky;top:var(--hdr,93px);height:calc(100vh - var(--hdr,93px));
         overflow:auto;padding:24px 20px 24px var(--gutter);border-right:1px solid var(--rule)}
@@ -466,7 +466,7 @@ body{color:#333;font-size:17.5px}
   .fpanel .hero2 .two{grid-template-columns:.85fr 1.3fr;gap:40px}
 }
 /* v3.1: the card column on every page; a page's own content sits in the panel */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpage .page,.fpage .page.wide{max-width:980px;margin:0;padding:0}
   .fth-setup img{object-fit:cover;object-position:left center}
   .fpanel #setup .gtiles:first-of-type{margin-top:28px}
@@ -481,7 +481,7 @@ body{color:#333;font-size:17.5px}
 
 /* ── v3.2 polish (Tracy 2026-11-27: "show me the best version"): one family of card pictures, a clearer chosen card,
    and a Next link at the foot of each section so the story reads in order ── */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fcard{grid-template-columns:88px minmax(0,1fr);padding:10px;gap:16px}
   .fcard.on{border-color:var(--gold);background:#fffaf1}
   .fth{height:56px;background:#fff}
@@ -503,9 +503,9 @@ body{color:#333;font-size:17.5px}
   .fnext span{color:#666;font-weight:400}
   .fnext:hover{color:var(--gold-ink)}
 }
-@media (max-width:899px){.fnext{display:none}}
+@media (max-width:899px), (max-height:599px){.fnext{display:none}}
 /* Tracy 2026-11-27: Next is the size of the sub-headline ("for Shopify stores"), still bold */
-@media (min-width:900px){.fnext{font-size:clamp(20px,2vw,28px);font-weight:500}}
+@media (min-width:900px) and (min-height:600px){.fnext{font-size:clamp(20px,2vw,28px);font-weight:500}}
 /* the film's Restart button, top right over the playing film */
 .film{position:relative}
 .film .restart{position:absolute;top:14px;right:14px;z-index:2;font:500 15px "Roboto",sans-serif;color:#111;background:rgba(255,255,255,.95);
@@ -514,7 +514,7 @@ body{color:#333;font-size:17.5px}
 .foot .ver{margin-left:auto;font-size:13px;color:#777}
 @media (max-width:700px){.foot .ver{margin-left:0;width:100%}}
 /* Tracy 2026-11-27: the Next link stays on one line (it was a flex box, so its words wrapped as a block) */
-@media (min-width:900px){.fnext{display:inline-block;white-space:nowrap;max-width:100%}.fnext span{margin-right:10px}}
+@media (min-width:900px) and (min-height:600px){.fnext{display:inline-block;white-space:nowrap;max-width:100%}.fnext span{margin-right:10px}}
 
 /* v3.9 (Tracy 2026-11-27: "keep the phrase on one line"): the 6thSTAR line never wraps; site.js sizes it to fit its picture */
 .hero-shot .line-pop,.mini .line-pop,.steps .mini .line-pop{white-space:nowrap!important;width:auto!important;max-width:none!important;padding:.6em .8em!important}
@@ -524,15 +524,15 @@ body{color:#333;font-size:17.5px}
 .about-date{margin-top:4px;font-size:15px!important;color:#666}
 
 /* v3.9: the hero picture gets its full column (the words' min-content was squeezing it to ~270 px) */
-@media (min-width:900px){.fpanel .hero2 .two{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}}
+@media (min-width:900px) and (min-height:600px){.fpanel .hero2 .two{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}}
 /* the step 3 picture uses its whole tile, so its line stays readable on one line */
 .steps .pic .mini,.fpanel .steps .pic .mini{max-width:100%!important;width:100%}
-@media (min-width:900px) and (max-width:1199px){
+@media (min-width:900px) and (min-height:600px) and (max-width:1199px){
   .fpanel .steps{grid-template-columns:1fr;gap:22px}
   .fpanel .steps li{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 22px;align-items:start}
   .fpanel .steps .pic{grid-row:span 2;height:180px;margin:0}
 }
-@media (max-width:899px){
+@media (max-width:899px), (max-height:599px){
   .steps li{display:block!important}
   .steps .pic{height:auto!important;min-height:160px;margin:0 0 14px!important}
 }
@@ -541,7 +541,7 @@ body{color:#333;font-size:17.5px}
 /* v3.11 (Tracy 2026-11-27: "clear of the shoe"): the hero picture sets the shoe smaller at the left, so the one-line 6thSTAR line
    sits under the stars without touching it; in the panel the picture spans the full width under the words */
 @media (min-width:701px){.hero-shot .line-pop{left:37.6%!important;right:auto!important;top:61%!important}}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .hero2 .two{grid-template-columns:1fr!important;gap:28px}
   .fpanel .hero2 .words .sub{max-width:760px}
   .fpanel .hero-shot{max-width:980px}
@@ -563,7 +563,7 @@ body{color:#333;font-size:17.5px}
 svg text:not([font-weight]){font-weight:400}
 svg text:not([fill]){fill:#111}
 /* v3.14: in the panel the channel diagram sits under the points, large enough to read */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel #ai .two{grid-template-columns:1fr!important}
   .fpanel #ai svg.channels{width:100%;max-width:640px;height:auto;margin-top:8px}
 }
@@ -571,7 +571,7 @@ svg text:not([fill]){fill:#111}
    from 900 px the footer is fixed to the bottom of the screen; the left cards stop above it */
 .foot .copy{margin-left:auto;font-size:14px;color:#111}
 .foot .ver{margin-left:0;font-size:14px;color:#333}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   :root{--foot:98px}
   .foot{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;padding:12px var(--gutter)}
   body{padding-bottom:var(--foot)}
@@ -579,7 +579,7 @@ svg text:not([fill]){fill:#111}
 }
 @media (max-width:700px){.foot .copy{margin-left:0;width:100%}}
 /* v3.14: on shorter screens the seven cards stay above the fixed footer */
-@media (min-width:900px) and (max-height:860px){
+@media (min-width:900px) and (min-height:600px) and (max-height:860px){
   .fnav{gap:7px!important;padding-top:14px!important}
   .fcard{padding:6px 10px!important;font-size:14px}
   .fth{height:40px!important}
@@ -602,19 +602,19 @@ svg text:not([fill]){fill:#111}
   .fth-q{font-size:24px}
 }
 /* v3.16 (Tracy: "the next headline should sit right above the footer right justified on each screen") */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .sec .fnext{position:fixed;z-index:55;bottom:var(--foot,98px);right:auto;transform:translateX(-100%);margin:0;
     padding:14px 0 18px 28px;border-top:0;background:#fff}
   .fpanel{padding-bottom:150px!important}
 }
 /* v3.17 (Tracy: "video covered by Next"): from 900 px the playing film is sized to fit between the header and the
    Next headline, and the page scrolls so all of it shows */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .herofilm{max-width:calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 120px) * 16 / 9);
     scroll-margin-top:calc(var(--hdr,93px) + 16px)}
 }
 /* v3.18 (Tracy: "space boxes to better fill the space"): from 900 px the six boxes fill the panel down to the Next headline */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel #get > .in{display:flex;flex-direction:column;min-height:calc(100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 56px - 150px)}
   .fpanel #get .tiles{flex:1;grid-auto-rows:1fr;gap:28px;margin-top:40px;max-height:640px}
   .fpanel #get .tile{display:flex;flex-direction:column;justify-content:center;padding:32px 34px}
@@ -625,11 +625,11 @@ svg text:not([fill]){fill:#111}
 .film .restart{top:auto!important;bottom:64px;right:14px}
 /* v3.18: the film's product page on Most returns, with the 6thSTAR phrase open under the stars */
 .page-shot{margin-top:44px;max-width:900px}
-@media (min-width:900px){.page-shot{max-width:min(900px,max(480px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 150px - 400px) * 1200 / 500)))}}
+@media (min-width:900px) and (min-height:600px){.page-shot{max-width:min(900px,max(480px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 150px - 400px) * 1200 / 500)))}}
 .page-shot .frame{position:relative}
 .page-shot .frame img{display:block;width:100%;height:auto}
 .page-shot .line-pop{left:57.6%!important;right:auto!important;top:51.5%!important}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .page-shot{width:min(100%,max(420px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 150px - 330px) * 1200 / 500)))!important;
     max-width:none!important;margin-top:36px!important}
 }
@@ -640,7 +640,7 @@ svg text:not([fill]){fill:#111}
 .hero2 .for{margin-top:12px!important}
 .sec h2 + .sub{margin-top:12px!important}
 @media (max-width:700px){.sec h1,.sec h2{font-size:28px!important}}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .sec .fnext,.fpanel .sec .fnext span{font-size:19px!important;color:#111!important}
   .fpanel .sec .fnext span{font-weight:300!important}
   .fpanel .sec .fnext{font-weight:500!important}
@@ -648,32 +648,32 @@ svg text:not([fill]){fill:#111}
   .fpanel .story-big h2 + .sub{margin-bottom:28px!important}
 }
 /* v3.21 (Tracy: "picture is too big. and the next headlines should be same font at NEXT") */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .page-shot{width:min(100%,620px,max(420px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 150px - 330px) * 1200 / 500)))!important}
   .fpanel .sec .fnext,.fpanel .sec .fnext span{font-weight:300!important}
 }
 .page-shot{max-width:620px}
 /* v3.21 (Tracy: "spacing problem"): the channel diagram is sized to the free height so it never runs under Next */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel #ai svg.channels{width:min(100%,600px,max(340px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 150px - 380px) * 520 / 400)))!important;
     max-width:none!important;margin:20px 0 0!important;display:block}
   .fpanel #ai .two{gap:0!important}
 }
 /* v3.21: Next in the flow, never over the content (replaces the fixed Next of v3.16) */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel{padding-bottom:28px!important}
   .fpanel>.sec.on{display:flex!important;flex-direction:column;min-height:calc(100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 56px - 28px)}
   .fpanel .sec .fnext{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;
     margin:auto 0 0!important;padding:36px 0 6px!important;text-align:right;background:none!important;max-width:100%;white-space:normal}
 }
-@media (min-width:900px){.fpanel{min-height:calc(100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px))!important}}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){.fpanel{min-height:calc(100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px))!important}}
+@media (min-width:900px) and (min-height:600px){
   .fpanel #get > .in{min-height:0!important;flex:1}
   .fpanel #get .tiles{max-height:560px!important;grid-auto-rows:minmax(min-content,1fr)!important}
 }
-@media (min-width:900px) and (max-width:1279px){.fpanel #get .tiles{max-height:none!important}}
+@media (min-width:900px) and (min-height:600px) and (max-width:1279px){.fpanel #get .tiles{max-height:none!important}}
 /* v3.22 (Tracy: "make this bigger and center"): the channel diagram as large as the free space allows, centred */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel #ai svg.channels{width:min(100%,820px,max(380px,calc((100vh / var(--z,1) - var(--hdr,93px) - var(--foot,98px) - 84px - 330px) * 520 / 328)))!important;
     margin:24px auto 0!important}
 }
@@ -684,7 +684,7 @@ svg text:not([fill]){fill:#111}
 
 /* v3.23: the whole MARLOW card; About lighter and higher (Tracy: "lighten the font on about a little and move up") */
 .page-shot .line-pop{top:43%!important}
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .page-shot{width:min(100%,620px)!important}
   .fpanel #ai svg.channels{width:min(100%,820px)!important}
   .fpanel .story-big .film{max-width:none!important;width:100%}
@@ -692,11 +692,11 @@ svg text:not([fill]){fill:#111}
 .about-text{font-weight:350!important}
 #questions .in.about{margin-top:36px!important;padding-top:28px!important}
 /* v3.23: Questions / About and the six boxes fit shorter screens */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:600px){
   .fpanel .about-text{max-width:none!important}
   .fpanel #questions .qcols summary{padding-top:12px!important;padding-bottom:12px!important}
 }
-@media (min-width:900px) and (max-height:1080px){
+@media (min-width:900px) and (min-height:600px) and (max-height:1080px){
   .fpanel #get .tiles{gap:18px!important;margin-top:28px!important}
   .fpanel #get .tile{padding:20px 26px!important}
   .fpanel #get .tile h3{font-size:19px!important;margin-bottom:6px}

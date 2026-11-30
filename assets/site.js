@@ -57,7 +57,7 @@ document.querySelectorAll("[data-film-open]").forEach(b => b.addEventListener("c
   x.addEventListener("click", () => { v.pause(); wrap.remove(); shot.hidden = false; b.focus(); });
   wrap.append(v, x);
   shot.hidden = true; shot.after(wrap);
-  wrap.scrollIntoView({ block: matchMedia("(min-width:900px)").matches ? "start" : "nearest" });
+  wrap.scrollIntoView({ block: matchMedia("(min-width:900px) and (min-height:600px)").matches ? "start" : "nearest" });
   v.play().catch(() => {});
 }));
 /* a film stops when another card is chosen */
@@ -152,7 +152,7 @@ if (zoom) {
 const frames = document.querySelector(".frames");
 if (frames && frames.querySelector(".fpanel>.sec")) {
   const cards = [...frames.querySelectorAll(".fcard")], secs = [...frames.querySelectorAll(".fpanel>.sec")];
-  const wide = matchMedia("(min-width:900px)");
+  const wide = matchMedia("(min-width:900px) and (min-height:600px)");
   const pick = id => {
     if (!secs.some(s => s.id === id)) {               /* v3.13: an id inside a section (e.g. #about, now on Questions) opens that section */
       const el = document.getElementById(id), sec = el && el.closest(".fpanel>.sec");
@@ -215,7 +215,7 @@ addEventListener("hashchange", () => setTimeout(fitLines, 0));
    its Next headline are taller than the screen, its picture, diagram or film shrinks until they fit */
 (() => {
   const frames = document.querySelector(".frames"); if (!frames) return;
-  const wide = matchMedia("(min-width:900px)");
+  const wide = matchMedia("(min-width:900px) and (min-height:600px)");
   const MEDIA = ".fpanel>.sec .page-shot, .fpanel>.sec svg.channels, .fpanel>.sec .story-big .film, .fpanel>.sec .hero-shot, .fpanel>.sec .herofilm";
   const fit = () => {
     document.querySelectorAll(MEDIA).forEach(m => m.style.removeProperty("width"));
