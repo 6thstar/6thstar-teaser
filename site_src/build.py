@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.29"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.30"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -214,7 +214,7 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
   <h2>How to install 6thSTAR.</h2>
   <p class="sub">Seven steps, right inside your Shopify admin.</p>
   <div class="film" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v1-5.mp4" data-poster="/assets/how-to-install-poster-v1-1.jpg" data-vtt="/assets/how-to-install-v1-5.vtt">
+       data-src="/assets/how-to-install-v1-8.mp4" data-poster="/assets/how-to-install-poster-v1-1.jpg" data-vtt="/assets/how-to-install-v1-8.vtt">
     <div class="poster"><img class="film-mark" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72"><p>How to install 6thSTAR</p></div>
     <span class="play">Watch how to install</span>
   </div>
