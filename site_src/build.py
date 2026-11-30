@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.30"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.31"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -148,7 +148,7 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
   <p class="for">for Shopify stores</p>
     <p class="sub">6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">
-      <button class="playlink" type="button" data-film-open data-src="/assets/whole-story-v1-5.mp4" data-poster="/assets/whole-story-poster.jpg" data-vtt="/assets/whole-story-v1-5.vtt">Watch the 30-second film</button>
+      <button class="playlink" type="button" data-film-open data-src="/assets/whole-story-v1-7.mp4" data-poster="/assets/whole-story-poster.jpg" data-vtt="/assets/whole-story-v1-7.vtt">Watch the 30-second film</button>
     </div>
   </div><img class="hero-mark" src="/assets/6thstar-mark.png" alt="6thSTAR" width="480" height="480"></div>
 </div><div class="in two">
