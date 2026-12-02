@@ -755,3 +755,12 @@ svg text:not([fill]){fill:#111}
 /* v3.36 (Tracy 2026-12-02: "Yes, make it larger"): from 900 px, while the home film plays it takes the opening's place, so it
    fills the panel down to the Next headline. Close, or any card, brings the opening back. */
 @media (min-width:900px) and (min-height:600px){.hero2.playing .intro{display:none}}
+
+/* v3.38 (Tracy 2026-12-02: "Yes, make it fit"): on desktop windows narrower than 1850 px the mark gives the opening's words room,
+   so the headline and the returns line each keep to one line and the whole page fits a 1440x900 window. Wider windows unchanged. */
+@media (min-width:900px) and (max-width:1849px) and (min-height:600px){
+  .hero-mark{width:clamp(200px,22vw,230px)}
+  .htext .kept{font-size:20px}
+  .hero2 .htext .sub{margin-top:18px!important}
+  .hero2 .htext .acts{margin-top:18px}
+}
