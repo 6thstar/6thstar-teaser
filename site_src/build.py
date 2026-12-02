@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""6thSTAR site v2.0 (Home: 6thSTAR_Website_Script_v2_0; /setup, /beta, /terms, /privacy, /demo as CC_MD_Website_And_Setup_Wizards_v1_2). Writes every page from one header and footer.
+"""6thSTAR site v2.0 (Home: 6thSTAR_Website_Script_v2_0; /setup, /beta, /terms, /privacy as CC_MD_Website_And_Setup_Wizards_v1_2). Writes every page from one header and footer.
 Run from the repo root: python3 site_src/build.py"""
 from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.38"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.39"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -369,19 +369,16 @@ if LEGAL:
     TERMS = legal_page("6thSTAR terms of service", "The 6thSTAR Terms of Service and Privacy Policy, version " + LEGAL + ".", _legal("terms"))
     PRIVACY = legal_page("6thSTAR privacy policy", "The 6thSTAR Privacy Policy, version " + LEGAL + ".", _legal("privacy"))
 
-DEMO = placeholder("6thSTAR demo", "A hands-on 6thSTAR demo.", "The hands-on demo",
-    '<p class="lead">Coming soon: try 6thSTAR yourself, on a sample store with made data. No login.</p>')
-
 HOME = HOME.replace("@@FNAV@@", fnav(True))
 
 def framed(html, active=""):
     """Every page but Home: the card column on the left, the page's own content in the panel."""
     return html.replace("<main>\n", f'<main>\n<div class="frames">{fnav(False, active)}\n<div class="fpanel fpage">\n', 1).replace("</main>", "</div></div>\n</main>", 1)
 
-BETA, TERMS, PRIVACY, DEMO = framed(BETA), framed(TERMS), framed(PRIVACY), framed(DEMO)   # Tracy 2026-11-27: setup guides off the site for now ("not needed at this point"); guides.json still built for the app
+BETA, TERMS, PRIVACY = framed(BETA), framed(TERMS), framed(PRIVACY)   # Tracy 2026-11-27: setup guides off the site for now ("not needed at this point"); guides.json still built for the app
 
 PAGES = {"index.html": HOME, "beta/index.html": BETA,
-         "terms/index.html": TERMS, "privacy/index.html": PRIVACY, "demo/index.html": DEMO}
+         "terms/index.html": TERMS, "privacy/index.html": PRIVACY}
 
 SITE_URL = "https://6thstar.us"
 import re as _re
