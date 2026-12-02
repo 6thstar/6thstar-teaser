@@ -750,7 +750,7 @@ svg text:not([fill]){fill:#111}
 .draw.channels{aspect-ratio:520/328}
 
 /* v3.35 (S-195, Earl 2026-12-01, Mathieu's idea): returns are the edge — the line sits directly under the hero line */
-.htext .kept{font-size:clamp(20px,2vw,24px);font-weight:400;color:#0E0E0E;margin:14px 0 0;max-width:640px;line-height:1.3}
+.htext .kept{font-size:clamp(20px,2vw,22px);font-weight:400;color:#0E0E0E;margin:14px 0 0;line-height:1.3;text-wrap:balance}   /* v3.37: one line where it fits; balanced where it wraps, so no word sits alone (Tracy 2026-12-02: "Yes, fix it") */
 
 /* v3.36 (Tracy 2026-12-02: "Yes, make it larger"): from 900 px, while the home film plays it takes the opening's place, so it
    fills the panel down to the Next headline. Close, or any card, brings the opening back. */
