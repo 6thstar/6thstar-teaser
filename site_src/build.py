@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.34"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v3.36"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -113,7 +113,7 @@ QS = [
     qa("Which themes work?", 'Themes with app blocks, such as Shopify\'s own Horizon: you place the 6thSTAR phrase under your review stars in the theme editor, and 6thSTAR\'s setup guide shows each click. On a theme without app blocks there\'s nothing to place; your star still shows.'),
     qa("What data does it read?", 'Your products, photos and descriptions; your orders and returns, with return reasons and the notes buyers write; your return policy; your reviews; and your public website, to write your brief. It doesn\'t ask Shopify for a buyer\'s name, email, phone number or address.'),
     qa("How long until my 6thSTAR phrases are ready?", "Installing takes about 20 minutes. Writing your 6thSTAR phrases then depends on how many products you have. You read them before anything goes live."),
-    qa("Will it cost me sales?", "No. Each 6thSTAR phrase first confirms the shopper's choice, then adds the one thing worth knowing, the way a friend would."),
+    qa("Will it cost me sales?", "You stay in control. You read the 6thSTAR phrases before anything goes live, you can hide any phrase, and you can switch 6thSTAR off at any time. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
     qa("What happens if I uninstall?", "Uninstall from 6thSTAR's Settings and it clears everything it added: the 6thSTAR phrase, the description sentences, the AI shoppers field and its records. If you uninstall from Shopify's own screen instead, the description sentences stay until you remove them."),
     qa("Who do I contact?", f'<a href="mailto:{CONTACT}">{CONTACT}</a>'),
 ]
@@ -146,6 +146,7 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
 <section class="sec hero2" id="top"><div class="in intro">
   <div class="hrow"><div class="htext"><h1>Reduce Returns and Build Trust</h1>
   <p class="for">for Shopify stores</p>
+    <p class="kept">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="sub">6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">
       <button class="playlink" type="button" data-film-open data-src="/assets/demo-film-v1-21.mp4" data-poster="/assets/demo-film-poster-v1-21.jpg" data-vtt="/assets/demo-film-v1-21.vtt">Watch the film</button>

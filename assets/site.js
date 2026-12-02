@@ -42,6 +42,7 @@ document.querySelectorAll(".film[data-src]").forEach(box => {
 
 /* ── The spot from the hero: plays in place of the hero picture, inside the right panel, so the left cards stay
    (Tracy 2026-11-27: "video should play on the right side so left nav is persistent"). Close brings the picture back. ── */
+const wide900 = matchMedia("(min-width:900px) and (min-height:600px)");
 document.querySelectorAll("[data-film-open]").forEach(b => b.addEventListener("click", () => {
   const sec = b.closest("section"), shot = sec && sec.querySelector(".hero-shot");
   if (!shot) { location.href = b.dataset.src; return; }
@@ -54,14 +55,16 @@ document.querySelectorAll("[data-film-open]").forEach(b => b.addEventListener("c
   if (b.dataset.vtt) { const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t); }
   const x = document.createElement("button");
   x.type = "button"; x.className = "restart"; x.textContent = "✕ Close";
-  x.addEventListener("click", () => { v.pause(); wrap.remove(); shot.hidden = false; b.focus(); });
+  x.addEventListener("click", () => { v.pause(); wrap.remove(); shot.hidden = false; sec.classList.remove("playing"); b.focus({ preventScroll: wide900.matches }); });
   wrap.append(v, x);
   shot.hidden = true; shot.after(wrap);
+  sec.classList.add("playing"); if (wide900.matches) v.focus({ preventScroll: true });   /* v3.36: on desktop the film takes the opening's place (site.css) */
   wrap.scrollIntoView({ block: matchMedia("(min-width:900px) and (min-height:600px)").matches ? "start" : "nearest" });
   v.play().catch(() => {});
 }));
 /* a film stops when another card is chosen */
-const pauseAll = () => document.querySelectorAll("video").forEach(v => v.pause());
+const pauseAll = () => { document.querySelectorAll("video").forEach(v => v.pause());
+  if (wide900.matches) document.querySelectorAll(".herofilm .restart").forEach(x => x.click()); };   /* v3.36: so the opening is back when its card is chosen again */
 document.querySelectorAll(".fcard,.fnext").forEach(a => a.addEventListener("click", pauseAll));
 addEventListener("hashchange", pauseAll);
 
