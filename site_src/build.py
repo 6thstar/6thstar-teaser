@@ -137,9 +137,9 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}
-      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v2-14.mp4" data-poster="/assets/whole-story-v2-14.jpg" data-vtt="/assets/whole-story-v2-14.vtt">Watch the film</button></div>
+      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-0.mp4" data-poster="/assets/whole-story-v4-0.jpg" data-vtt="/assets/whole-story-v4-0.vtt">Watch the film</button></div>
   </div>
-  <div class="pic"><div class="spot"><video src="/assets/spot-v3-11.mp4" poster="/assets/spot-v3-11.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v3-11.vtt"></video>
+  <div class="pic"><div class="spot"><video src="/assets/spot-v4-0.mp4" poster="/assets/spot-v4-0.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v4-0.vtt"></video>
     <button class="sound" type="button" aria-pressed="false">Sound on</button></div></div>
 </div></section>
 
@@ -230,8 +230,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v1-9.mp4" data-poster="/assets/how-to-install-v1-9.jpg" data-vtt="/assets/how-to-install-v1-9.vtt">
-    <img src="/assets/how-to-install-v1-9.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-0.mp4" data-poster="/assets/how-to-install-v4-0.jpg" data-vtt="/assets/how-to-install-v4-0.vtt">
+    <img src="/assets/how-to-install-v4-0.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
