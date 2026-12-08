@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""6thSTAR site v2.0 (Home: 6thSTAR_Website_Script_v2_0; /setup, /beta, /terms, /privacy as CC_MD_Website_And_Setup_Wizards_v1_2). Writes every page from one header and footer.
+"""6thSTAR site v4.0 (Tracy 2026-12-07: "all the content that is currently in the website but flow (including a couple of videos) like the whole story"; storyboard v1.2, the films' words in seven places): Home is one page that scrolls in the Whole Story's order.
+Before: 6thSTAR site v2.0 (Home: 6thSTAR_Website_Script_v2_0; /setup, /beta, /terms, /privacy as CC_MD_Website_And_Setup_Wizards_v1_2). Writes every page from one header and footer.
 Run from the repo root: python3 site_src/build.py"""
 from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v3.39"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.0"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -27,7 +28,7 @@ def head(title, desc):
 <meta property="og:image" content="https://6thstar.us/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Reduce Returns and Build Trust, for Shopify stores: the 6thSTAR phrase on a product page">
+<meta property="og:image:alt" content="…the disappointment reduction add-on… for Shopify stores: the 6thSTAR phrase on a product page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -43,6 +44,7 @@ def head(title, desc):
   <nav>
     <a class="txt" href="/#how">How it works</a>
     <a class="txt" href="/#ai">All channels</a>
+    <a class="txt" href="/#story">How to install</a>
     <a class="txt" href="/#questions">Questions / About</a>
   </nav>
 </div></header>
@@ -66,7 +68,7 @@ def install(cls="btn lg"):
 
 LINE = "Great trainer… runs a little narrow across the foot…"
 
-# ── Home v2.0: seven sections, dense, words as written (6thSTAR_Website_Script_v2_0). No install button until section 6. ──
+# ── Home v4.0: the Whole Story's order. Words as on v3.39, except the seven places where storyboard v1.2 takes the films' words. ──
 SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Three sources, your product page, reviews and returns, feeding one point">
   <g font-family="Roboto, sans-serif" font-size="15" fill="#333">
     <rect x="8" y="14" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="39" text-anchor="middle">Product page</text>
@@ -86,21 +88,24 @@ POINT_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" 
   <g font-family="Roboto, sans-serif" fill="#111"><text x="82" y="105" font-size="12.5">Runs a little narrow across the foot</text></g>
 </svg>"""
 
-CHANNELS_SVG = """<svg class="draw channels" viewBox="0 36 520 328" width="520" height="328" role="img" aria-label="The product record in the centre, with lines out to the product page, the description, AI shoppers through Shopify, the open web, Instagram and Gorgias">
-  <g stroke="#bdbdbd" stroke-width="1.5" fill="none">
-    <path d="M260 200 L 92 64"/><path d="M260 200 L 428 64"/><path d="M260 200 L 52 200"/><path d="M260 200 L 468 200"/><path d="M260 200 L 92 336"/><path d="M260 200 L 428 336"/>
-  </g>
-  <g font-family="Roboto, sans-serif" font-size="16" fill="#333" text-anchor="middle">
-    <rect x="12" y="42" width="160" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="92" y="69">Product page</text>
-    <rect x="348" y="42" width="160" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="428" y="69">Description</text>
-    <rect x="2" y="178" width="140" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="72" y="205">Open web</text>
-    <rect x="378" y="166" width="140" height="68" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="448" y="195">AI shoppers</text><text x="448" y="216" font-size="13" fill="#222">through Shopify</text>
-    <rect x="12" y="314" width="160" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="92" y="341">Instagram</text>
-    <rect x="348" y="314" width="160" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="428" y="341">Gorgias</text>
-    <rect x="170" y="158" width="180" height="84" rx="14" fill="#fff8ec" stroke="#d9c39b"/>
-    <text x="260" y="195" font-size="18" font-weight="500" fill="#111">Product record</text><text x="260" y="220" font-size="14" fill="#222">with the 6thSTAR phrase</text>
+# v4.0: the channels as the Channels screen lists them (storyboard v1.2, item 4): no ChatGPT, Copilot or open web
+_CH = ["Product page", "Description", "Every AI shopper", "Google & YouTube", "Facebook & Instagram Shop", "TikTok Shop", "Instagram", "Gorgias"]
+def _channels_svg():
+    rows = [34, 112, 190, 268]
+    lines, boxes = [], []
+    for i, name in enumerate(_CH):
+        left = i % 2 == 0; y = rows[i // 2]
+        x = 8 if left else 452; w = 200
+        lines.append(f'<path d="M{240 if left else 400} 168 L {x + w if left else x} {y + 22}"/>')
+        boxes.append(f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="{x + w / 2}" y="{y + 28}">{name.replace("&", "&amp;")}</text>')
+    return f"""<svg class="draw channels" viewBox="0 20 660 300" width="660" height="300" role="img" aria-label="The product record in the centre, with lines out to {', '.join(_CH).replace('&', 'and')}">
+  <g stroke="#bdbdbd" stroke-width="1.5" fill="none">{''.join(lines)}</g>
+  <g font-family="Roboto, sans-serif" font-size="15" fill="#333" text-anchor="middle">{''.join(boxes)}
+    <rect x="240" y="126" width="180" height="84" rx="14" fill="#fff8ec" stroke="#d9c39b"/>
+    <text x="330" y="163" font-size="18" font-weight="500" fill="#111">Product record</text><text x="330" y="188" font-size="14" fill="#222">with the 6thSTAR phrase</text>
   </g>
 </svg>"""
+CHANNELS_SVG = _channels_svg()
 
 def tile(b, line):
     return f'<div class="tile"><h3>{b}</h3><p>{line}</p></div>'
@@ -112,93 +117,99 @@ QS = [
     qa("What appears on my page?", "A small 6thSTAR, right under your review stars. A shopper points at it (or taps it on a phone) and the 6thSTAR phrase opens. Nothing else on your page changes."),
     qa("Which themes work?", 'Themes with app blocks, such as Shopify\'s own Horizon: you place the 6thSTAR phrase under your review stars in the theme editor, and 6thSTAR\'s setup guide shows each click. On a theme without app blocks there\'s nothing to place; your star still shows.'),
     qa("What data does it read?", 'Your products, photos and descriptions; your orders and returns, with return reasons and the notes buyers write; your return policy; your reviews; and your public website, to write your brief. It doesn\'t ask Shopify for a buyer\'s name, email, phone number or address.'),
-    qa("How long until my 6thSTAR phrases are ready?", "Installing takes about 20 minutes. Writing your 6thSTAR phrases then depends on how many products you have. You read them before anything goes live."),
+    qa("How long until my 6thSTAR phrases are ready?", "Writing your 6thSTAR phrases depends on how many products you have. You read them before anything goes live."),   # v4.0: "Installing takes about 20 minutes" out (never measured; storyboard v1.2 item 7)
     qa("Will it cost me sales?", "You stay in control. You read the 6thSTAR phrases before anything goes live, you can hide any phrase, and you can switch 6thSTAR off at any time. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
     qa("What happens if I uninstall?", "Uninstall from 6thSTAR's Settings and it clears everything it added: the 6thSTAR phrase, the description sentences, the AI shoppers field and its records. If you uninstall from Shopify's own screen instead, the description sentences stay until you remove them."),
     qa("Who do I contact?", f'<a href="mailto:{CONTACT}">{CONTACT}</a>'),
 ]
 
+RETURN_LINE = "Hassle Free - returns accepted within 30 days of delivery…"   # MARLOW's rollover on 6thstar-sample shows the store's return policy under the phrase
+FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
-# ── The left column of section cards (v3.0, Tracy 2026-11-27), on every page so it stays put ("left nav should be persistent").
-#    On Home a card shows its section in the panel; on other pages it opens Home at that section.
-CARDS = [
-    ("top", '<img src="/assets/marlow-hero.jpg" alt="">', "fth-shoe", "Reduce Returns and Build Trust"),
-    ("why", "<i></i><i></i><i></i>", "fth-why", "Most returns start with a surprise"),
-    ("how", '<svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="14" cy="30" r="7" fill="#ff9900"/><rect x="28" y="19" width="62" height="22" rx="11" fill="#fff8ec" stroke="#d9c39b" stroke-width="1.5"/></svg>', "fth-how", "One true phrase, at the moment shoppers decide"),
-    ("ai", '<svg viewBox="0 0 96 60" aria-hidden="true"><g stroke="#9a9a9a" stroke-width="2"><path d="M48 30 L16 12"/><path d="M48 30 L80 12"/><path d="M48 30 L16 48"/><path d="M48 30 L80 48"/></g><g fill="#fff" stroke="#9a9a9a" stroke-width="2"><circle cx="16" cy="12" r="6"/><circle cx="80" cy="12" r="6"/><circle cx="16" cy="48" r="6"/><circle cx="80" cy="48" r="6"/></g><circle cx="48" cy="30" r="9" fill="#ff9900"/></svg>', "fth-ai", "Your 6thSTAR phrase, everywhere it's read"),
-    ("get", "<i></i>" * 6, "fth-get", "Close the gap, and trust follows"),
-    ("story", "<b></b>", "fth-film", "How to install"),
-    ("questions", "?", "fth-q", "Questions / About"),
-]
+HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores",
+            "6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.") + f"""
+<div class="story">
 
-def fnav(home, active=""):
-    pre = "#" if home else "/#"
-    items = "\n".join(
-        f'  <a class="fcard{" on" if k == active else ""}" href="{pre}{k}" data-for="{k}"><span class="fth {cls}">{th}</span><span class="fname">{name}</span></a>'
-        for k, th, cls, name in CARDS)
-    return f'<nav class="fnav" aria-label="Sections">\n{items}\n</nav>'
-
-HOME = head("6thSTAR — Reduce Returns and Build Trust",
-            "6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.") + f"""
-<div class="frames">
-@@FNAV@@
-<div class="fpanel">
-<section class="sec hero2" id="top"><div class="in intro">
-  <div class="hrow"><div class="htext"><h1>Reduce Returns and Build Trust</h1>
-  <p class="for">for Shopify stores</p>
-    <p class="kept">Stars tell what buyers said. Returns tell what they kept.</p>
-    <p class="sub">6thSTAR is a Shopify app that adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
-    <div class="acts">
-      <button class="playlink" type="button" data-film-open data-src="/assets/demo-film-v1-21.mp4" data-poster="/assets/demo-film-poster-v1-21.jpg" data-vtt="/assets/demo-film-v1-21.vtt">Watch the film</button>
-    </div>
-  </div><img class="hero-mark" src="/assets/6thstar-mark.png" alt="6thSTAR" width="480" height="480"></div>
-</div><div class="in two">
-  <figure class="shot open hero-shot">
-    <div class="frame"><picture><source media="(max-width:700px)" srcset="/assets/marlow-hero-m-v2.jpg"><img src="/assets/marlow-hero-v2.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample: the photo, the title, the review stars, and the 6thSTAR phrase open under them" width="1200" height="420"></picture>
-    <div class="line-pop">{LINE}</div></div>
-    
-  </figure>
-</div></section>
-
-<section class="sec" id="why"><div class="in">
-  <h2>Most returns start with a surprise.</h2>
-  <p class="sub">The product was fine. The expectation wasn't.</p>
-  <div class="cols3">
-    <div><h3>Shoppers decide in seconds</h3><p>The photo, the stars and the price form an impression before a word is read.</p></div>
-    <div><h3>The impression becomes the yardstick</h3><p>Whatever arrives is judged against what the shopper expected.</p></div>
-    <div><h3>A missed expectation comes back</h3><p>Not because it's faulty, just not what they expected. The margin goes back with the box.</p></div>
+<section class="sec hero" id="top"><div class="in row">
+  <div class="txt">
+    <h1>…the disappointment reduction add-on…</h1>
+    <p class="for">for Shopify stores</p>
+    <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
+    <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
+    <div class="acts">{install()}
+      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v2-14.mp4" data-poster="/assets/whole-story-v2-14.jpg" data-vtt="/assets/whole-story-v2-14.vtt">Watch the film</button></div>
   </div>
-  <figure class="shot open page-shot">
-    <div class="frame"><img src="/assets/marlow-page-card-v2.jpg" alt="MARLOW SUEDE TRAINER TAN on a product page, with the 6thSTAR phrase open under the review stars" width="1200" height="640" loading="lazy">
-    <div class="line-pop" data-room="0.4">{LINE}</div></div>
-  </figure>
+  <div class="pic"><div class="spot"><video src="/assets/spot-v3-11.mp4" poster="/assets/spot-v3-11.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v3-11.vtt"></video>
+    <button class="sound" type="button" aria-pressed="false">Sound on</button></div></div>
 </div></section>
 
-<section class="sec" id="how"><div class="in">
-  <h2>One true phrase, at the moment shoppers decide.</h2>
-  <p class="sub">There's one moment that matters: just before the shopper decides. After it, the expectation has hardened. Before it, one true thing can still shape it.</p>
-  <ol class="steps">
-    <li><div class="pic">{SOURCES_SVG}</div><h3>It reads your store.</h3><p>Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages, reviews and returns.</p></li>
-    <li><div class="pic">{POINT_SVG}</div><h3>It finds the one thing shoppers don't expect.</h3><p>Stars tell what buyers said. Returns tell what they kept.</p></li>
-    <li><div class="pic"><figure class="shot open mini"><div class="frame"><img src="/assets/marlow-stars.jpg" alt="MARLOW's title, price and review stars, with the 6thSTAR phrase open under them" width="510" height="320" loading="lazy"><div class="line-pop">{LINE}</div></div></figure></div><h3>It says it, right under your stars.</h3><p>First it confirms the choice, then it tells the truth, the way a friend would: "{LINE}"</p></li>
-  </ol>
+<section class="sec" id="why"><div class="in row flip">
+  <div class="txt">
+    <h2>Most returns start with a surprise.</h2>
+    <p class="sub">The product was fine. The expectation wasn't.</p>
+    <h3>A missed expectation comes back</h3>
+    <p class="body">Not because it's faulty, just not what they expected. The margin goes back with the box.</p>
+  </div>
+  <div class="pic"><div class="card words4 reveal">{FLY(["Fit.", "Feel.", "Color.", "Quality."])}</div></div>
 </div></section>
 
-<section class="sec" id="ai"><div class="in two">
-  <div class="words">
+<section class="sec" id="moment"><div class="in row">
+  <div class="txt">
+    <h2>One true phrase, at the moment shoppers decide.</h2>
+    <p class="sub">Every shopper decides in seconds. The photo. The stars. The price.</p>
+    <h3>Shoppers decide in seconds</h3>
+    <p class="body">The photo, the stars and the price form an impression before a word is read.</p>
+    <h3>The impression becomes the yardstick</h3>
+    <p class="body">Whatever arrives is judged against what the shopper expected.</p>
+    <p class="body">There's one moment that matters: just before the shopper decides. After it, the expectation has hardened. Before it, one true thing can still shape it.</p>
+  </div>
+  <div class="pic"><figure class="card shot"><img src="/assets/marlow-moment-v4.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the photo, the price and the review stars marked, and the 6thSTAR ringed under the stars" width="1600" height="795" loading="lazy"></figure></div>
+</div></section>
+
+<section class="sec" id="phrase"><div class="in row flip">
+  <div class="txt">
+    <h2>6thSTAR sets the right expectation before your customer buys.</h2>
+    <h3>Right under your review stars.</h3>
+    <p class="body">6thSTAR tells the truth, the way a friend would: "{LINE}"</p>
+    <p class="sub try"><span class="hov">Point at the star.</span><span class="tap">Tap the star.</span></p>
+  </div>
+  <div class="pic"><figure class="card shot roll">
+    <img src="/assets/marlow-page-v4.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the 6thSTAR under the review stars" width="1600" height="795" loading="lazy">
+    <button class="star-hit" type="button" aria-expanded="false" aria-label="Open the 6thSTAR phrase"></button>
+    <div class="pop" role="tooltip"><p>{LINE}</p><p>{RETURN_LINE}</p></div>
+  </figure></div>
+</div></section>
+
+<section class="sec" id="how"><div class="in row">
+  <div class="txt">
+    <h2>6thSTAR reads your returns, reviews and product copy <span class="nb">and reveals what shoppers would only learn after delivery.</span></h2>
+    <h3>6thSTAR reads your store.</h3>
+    <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages, reviews and returns.</p>
+    <div class="diagrams">{SOURCES_SVG}{POINT_SVG}</div>
+    <h3>6thSTAR finds the one thing shoppers don't expect.</h3>
+    <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
+    <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
+  </div>
+  <div class="pic"><figure class="card shot"><img src="/assets/connectors-v4.jpg" alt="6thSTAR's Connectors screen: signals coming in, 6thSTAR, one message going out; 48 of 109 signals on; Shopify, Fera and Loop connected" width="1600" height="488" loading="lazy"></figure>
+    <figure class="card shot mini"><div class="frame"><img src="/assets/marlow-stars.jpg" alt="MARLOW's title, price and review stars, with the 6thSTAR phrase open under them" width="510" height="320" loading="lazy"><div class="line-pop">{LINE}</div></div></figure></div>
+</div></section>
+
+<section class="sec" id="ai"><div class="in row flip">
+  <div class="txt">
     <h2>Your 6thSTAR phrase, everywhere it's read.</h2>
     <p class="sub">Every shopper. Every AI shopper.</p>
-    <ul class="ticks">
-      <li>Shoppers see it on your product page and in your description.</li>
-      <li>AI shoppers read the same phrase in your product record, through Shopify to ChatGPT and Copilot, and on the open web beside the star.</li>
-      <li>You choose the channels: AI shoppers, product pages, descriptions, Instagram, Gorgias.</li>
-    </ul>
+    <p class="sub">Shared with every channel you choose.</p>
+    <p class="body">Shoppers see it on your product page and in your description.</p>
+    <p class="body">6thSTAR gives every AI shopper the same 6thSTAR phrase your shoppers see.</p>
+    <p class="body">You choose the channels: every AI shopper, product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Instagram, Gorgias.</p>
   </div>
-  <div class="pic"><div class="chan-wide">{CHANNELS_SVG}</div>
-    <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul><li>Product page</li><li>Description</li><li>AI shoppers <span>through Shopify</span></li><li>Open web</li><li>Instagram</li><li>Gorgias</li></ul></div></div>
+  <div class="pic"><figure class="card shot"><img src="/assets/channels-v4.jpg" alt="6thSTAR's Channels screen: the AI shoppers card (Every AI shopper), then Product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Instagram, Gorgias" width="1600" height="797" loading="lazy"></figure>
+    <div class="chan-wide">{CHANNELS_SVG}</div>
+    <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul>{"".join(f"<li>{c.replace('&', '&amp;')}</li>" for c in _CH)}</ul></div></div>
 </div></section>
 
 <section class="sec" id="get"><div class="in">
+  <div class="beats reveal">{FLY(["Fewer surprises.", "Less disappointment.", "Fewer returns.", "More trust."])}</div>
   <h2>Close the gap, and trust follows.</h2>
   <p class="sub">Be right, product after product, and shoppers and the AI shoppers that choose for them learn to rely on you.</p>
   <div class="tiles">
@@ -207,32 +218,38 @@ HOME = head("6thSTAR — Reduce Returns and Build Trust",
     {tile("More AI-shopper trust.", "Agents read what buyers kept, not only what they said.")}
     {tile("Your words, untouched.", "6thSTAR only adds. It never rewrites your copy.")}
     {tile("Your brand's voice.", "Your own praise words lead every 6thSTAR phrase, and you can edit them.")}
-    {tile("See it working.", "Live Results shows returns before, forecast and actual, down to each product.")}
+    {tile("You sign off.", "You read every 6thSTAR phrase before it goes live.")}
   </div>
 </div></section>
 
-<section class="sec" id="story"><div class="in story-big">
-  <h2>How to install 6thSTAR.</h2>
-  <p class="sub">Seven steps, right inside your Shopify admin.</p>
-  <div class="film" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v1-8.mp4" data-poster="/assets/how-to-install-poster-v1-1.jpg" data-vtt="/assets/how-to-install-v1-8.vtt">
-    <div class="poster"><img class="film-mark" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72"><p>How to install 6thSTAR</p></div>
-    <span class="play">Watch how to install</span>
+<section class="sec" id="story"><div class="in row flip">
+  <div class="txt">
+    <h2>How to install 6thSTAR.</h2>
+    <p class="sub">Seven steps, right inside your Shopify admin. Each one has a guide.</p>
+    <p class="body signup">Sign up for 6thSTAR</p>
+    <div class="acts">{install()}</div>
+  </div>
+  <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
+       data-src="/assets/how-to-install-v1-9.mp4" data-poster="/assets/how-to-install-v1-9.jpg" data-vtt="/assets/how-to-install-v1-9.vtt">
+    <img src="/assets/how-to-install-v1-9.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+</div></section>
+
+<section class="sec" id="questions"><div class="in qa2">
+  <div class="faq2">
+    <h2>Questions</h2>
+    <p class="sub">Short answers to what retailers ask first.</p>
+    {"".join(QS)}
+  </div>
+  <div class="about" id="about">
+    <h2>About 6thSTAR</h2>
+    <p class="about-text">I've spent nearly fifty years in retail, and the costliest returns I've seen weren't defects. They were surprises. Every shopper buys an expectation first, formed in seconds from a photo, the stars and a price. Then the product arrives, and that expectation meets lived reality. When the two match, the shopper keeps it and trusts the store. When they don't, the box comes back, even when nothing is wrong. I built 6thSTAR to close that gap before the sale. I'm confident it will work because disappointment is always measured against expectation. Get the expectation right, and trust follows.</p>
+    <p class="about-sig">Tracy Rosen, founder</p>
+    <p class="about-date">November, 2026</p>
   </div>
 </div></section>
 
-<section class="sec" id="questions"><div class="in faq2">
-  <h2 class="qh">Questions</h2>
-  <p class="sub">Short answers to what retailers ask first.</p>
-  <div class="qcols"><div>{"".join(QS[:4])}</div><div>{"".join(QS[4:])}</div></div>
-</div><div class="in about" id="about">
-  <h2>About 6thSTAR</h2>
-  <p class="about-text">I've spent nearly fifty years in retail, and the costliest returns I've seen weren't defects. They were surprises. Every shopper buys an expectation first, formed in seconds from a photo, the stars and a price. Then the product arrives, and that expectation meets lived reality. When the two match, the shopper keeps it and trusts the store. When they don't, the box comes back, even when nothing is wrong. I built 6thSTAR to close that gap before the sale. I'm confident it will work because disappointment is always measured against expectation. Get the expectation right, and trust follows.</p>
-  <p class="about-sig">Tracy Rosen, founder</p>
-  <p class="about-date">November, 2026</p>
-</div></section>
-</div></div>
-
+</div>
+<dialog class="filmdlg" aria-label="The Whole Story"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button></div></dialog>
 """ + FOOT
 
 # ── /beta ──
@@ -369,11 +386,9 @@ if LEGAL:
     TERMS = legal_page("6thSTAR terms of service", "The 6thSTAR Terms of Service and Privacy Policy, version " + LEGAL + ".", _legal("terms"))
     PRIVACY = legal_page("6thSTAR privacy policy", "The 6thSTAR Privacy Policy, version " + LEGAL + ".", _legal("privacy"))
 
-HOME = HOME.replace("@@FNAV@@", fnav(True))
-
 def framed(html, active=""):
-    """Every page but Home: the card column on the left, the page's own content in the panel."""
-    return html.replace("<main>\n", f'<main>\n<div class="frames">{fnav(False, active)}\n<div class="fpanel fpage">\n', 1).replace("</main>", "</div></div>\n</main>", 1)
+    """v4.0: the card column is gone with the frames; every other page is the plain page under the header."""
+    return html
 
 BETA, TERMS, PRIVACY = framed(BETA), framed(TERMS), framed(PRIVACY)   # Tracy 2026-11-27: setup guides off the site for now ("not needed at this point"); guides.json still built for the app
 
