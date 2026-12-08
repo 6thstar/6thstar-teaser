@@ -37,6 +37,7 @@ def head(title, desc):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/roboto-300-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION[1:]}">
+<meta name="google-site-verification" content="D9GquQ11rFGQktpg3dtqlGPHX8FBlA_T-DEaAJaiIs8">
 </head>
 <body>
 <header class="top"><div class="in">
