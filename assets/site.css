@@ -193,3 +193,7 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .page.legal ul{padding-left:22px;margin:6px 0 10px}
 .page.legal li{margin:4px 0}
 @media (max-width:700px){.page.legal h1:first-child{font-size:28px}.page.legal h1{font-size:21px}}
+/* v4.6 (Tracy 2026-12-08: "shoe is gone"): the MARLOW card shows the shoe again, beside the title, price and stars; the phrase opens under the stars */
+.mini.shoe{max-width:600px}
+.mini.shoe .line-pop{left:54.5%;right:auto;top:63%;width:43%;white-space:normal}
+@media (max-width:700px){.mini.shoe .frame{padding-bottom:46px}.mini.shoe .line-pop{position:static;display:block;margin:6px 4% 0;width:auto}.mini.shoe .zoom{top:auto;bottom:10px}}

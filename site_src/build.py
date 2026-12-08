@@ -7,11 +7,11 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.5"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.6"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
-LEGAL = "1.3"
+LEGAL = "1.4"
 
 def head(title, desc):
     return f"""<!doctype html>
@@ -69,14 +69,15 @@ def install(cls="btn lg"):
 LINE = "Great trainer… runs a little narrow across the foot…"
 
 # ── Home v4.0: the Whole Story's order. Words as on v3.39, except the seven places where storyboard v1.2 takes the films' words. ──
-SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Three sources, your product page, reviews and returns, feeding one point">
+SOURCES_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Four sources, your product page, product photos, reviews and returns, feeding one point">
   <g font-family="Roboto, sans-serif" font-size="15" fill="#333">
-    <rect x="8" y="14" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="39" text-anchor="middle">Product page</text>
-    <rect x="8" y="80" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="105" text-anchor="middle">Reviews</text>
-    <rect x="8" y="146" width="118" height="40" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="171" text-anchor="middle">Returns</text>
+    <rect x="8" y="6" width="118" height="38" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="30" text-anchor="middle">Product page</text>
+    <rect x="8" y="56" width="118" height="38" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="80" text-anchor="middle">Product photos</text>
+    <rect x="8" y="106" width="118" height="38" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="130" text-anchor="middle">Reviews</text>
+    <rect x="8" y="156" width="118" height="38" rx="10" fill="#fff" stroke="#cfcfcf"/><text x="67" y="180" text-anchor="middle">Returns</text>
   </g>
   <g fill="none" stroke="#bdbdbd" stroke-width="1.5">
-    <path d="M126 34 C 200 34, 210 100, 262 100"/><path d="M126 100 L 262 100"/><path d="M126 166 C 200 166, 210 100, 262 100"/>
+    <path d="M126 25 C 200 25, 210 100, 262 100"/><path d="M126 75 C 190 75, 215 100, 262 100"/><path d="M126 125 C 190 125, 215 100, 262 100"/><path d="M126 175 C 200 175, 210 100, 262 100"/>
   </g>
   <circle cx="274" cy="100" r="13" fill="#ff9900"/>
 </svg>"""
@@ -144,8 +145,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR spot, 32 seconds"
-       data-src="/assets/spot-v4-5.mp4" data-poster="/assets/spot-v4-5.jpg" data-vtt="/assets/spot-v4-5.vtt">
-    <img src="/assets/spot-v4-5.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
+       data-src="/assets/spot-v4-6.mp4" data-poster="/assets/spot-v4-6.jpg" data-vtt="/assets/spot-v4-6.vtt">
+    <img src="/assets/spot-v4-6.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
@@ -187,15 +188,15 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
 
 <section class="sec" id="how"><div class="in row">
   <div class="txt">
-    <h2>6thSTAR reads your returns, reviews and product copy <span class="nb">and reveals what shoppers would only learn after delivery.</span></h2>
+    <h2>6thSTAR reads your returns, reviews, product copy and photos <span class="nb">and reveals what shoppers would only learn after delivery.</span></h2>
     <h3>6thSTAR reads your store.</h3>
-    <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages, reviews and returns.</p>
+    <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages and photos, reviews and returns.</p>
     <div class="diagrams zoomable" role="button" tabindex="0" aria-label="Enlarge the diagram">{SOURCES_SVG}{POINT_SVG}</div>
     <h3>6thSTAR finds the one thing shoppers don't expect.</h3>
     <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
   </div>
   <div class="pic"><figure class="card shot"><img src="/assets/connectors-v4.jpg" alt="6thSTAR's Connectors screen: signals coming in, 6thSTAR, one message going out; 48 of 109 signals on; Shopify, Fera and Loop connected" width="1600" height="488" loading="lazy"></figure>
-    <figure class="card shot mini"><div class="frame"><img src="/assets/marlow-stars.jpg" alt="MARLOW's title, price and review stars, with the 6thSTAR phrase open under them" width="510" height="320" loading="lazy"><div class="line-pop">{LINE}</div></div></figure></div>
+    <figure class="card shot mini shoe"><div class="frame"><img src="/assets/marlow-card-v4-6.jpg" alt="MARLOW SUEDE TRAINER TAN: the shoe, the title, the price and the review stars, with the 6thSTAR phrase open under them" width="1180" height="420" loading="lazy"><div class="line-pop">{LINE}</div></div></figure></div>
 </div></section>
 
 <section class="sec" id="ai"><div class="in row flip">
@@ -237,8 +238,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-5.mp4" data-poster="/assets/how-to-install-v4-5.jpg" data-vtt="/assets/how-to-install-v4-5.vtt">
-    <img src="/assets/how-to-install-v4-5.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-6.mp4" data-poster="/assets/how-to-install-v4-6.jpg" data-vtt="/assets/how-to-install-v4-6.vtt">
+    <img src="/assets/how-to-install-v4-6.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
