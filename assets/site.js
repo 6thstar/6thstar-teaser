@@ -40,24 +40,6 @@ document.querySelectorAll(".film[data-src]").forEach(box => {
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
 });
 
-/* ── "Watch the film": the Whole Story in a window over the page; ✕ Close (or Esc, or a click outside) stops it ── */
-const dlg = document.querySelector(".filmdlg");
-document.querySelectorAll("[data-dialog-film]").forEach(b => b.addEventListener("click", () => {
-  if (!dlg) { location.href = b.dataset.src; return; }
-  document.querySelectorAll("video").forEach(x => x.pause());
-  const box = dlg.querySelector(".dlgin");
-  box.querySelectorAll("video").forEach(x => x.remove());
-  const v = makeVideo(b.dataset.src, b.dataset.poster, b.dataset.vtt);
-  box.appendChild(v);
-  dlg.showModal(); v.play().catch(() => {});
-}));
-if (dlg) {
-  const close = () => { dlg.querySelectorAll("video").forEach(x => { x.pause(); x.remove(); }); if (dlg.open) dlg.close(); };
-  dlg.querySelector(".dlgx").addEventListener("click", close);
-  dlg.addEventListener("close", close);
-  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
-}
-
 /* ── MARLOW's star: pointing at it (or tapping it) opens the 6thSTAR phrase, as on a store ── */
 document.querySelectorAll(".roll").forEach(shot => {
   const hit = shot.querySelector(".star-hit");
@@ -74,8 +56,18 @@ document.querySelectorAll(".roll").forEach(shot => {
       ✕ Close, Esc or a click outside shuts it ── */
 const pd = document.querySelector(".picdlg");
 if (pd) {
-  const big = pd.querySelector("img");
-  const open = img => { big.src = img.currentSrc || img.src; big.alt = img.alt; pd.showModal(); };
+  const big = pd.querySelector("img"), draw = pd.querySelector(".bigdraw");
+  const open = img => { draw.replaceChildren(); draw.className = "bigdraw"; draw.hidden = true; big.hidden = false; big.src = img.currentSrc || img.src; big.alt = img.alt; pd.showModal(); };
+  /* v4.3 (Tracy: "the diagrams should get big when you click on them like the screen shots") */
+  const openDraw = box => { big.hidden = true; big.removeAttribute("src"); draw.className = "bigdraw " + (box.classList.contains("chan-wide") ? "one" : "two");
+    draw.replaceChildren(...[...box.querySelectorAll("svg")].map(x => x.cloneNode(true))); draw.hidden = false; pd.showModal(); };
+  document.querySelectorAll(".zoomable").forEach(box => {
+    const z = document.createElement("button");
+    z.type = "button"; z.className = "zoom"; z.textContent = "⤢ Enlarge"; z.setAttribute("aria-label", "Enlarge the diagram"); z.tabIndex = -1;
+    box.appendChild(z);
+    box.addEventListener("click", () => openDraw(box));
+    box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDraw(box); } });
+  });
   document.querySelectorAll("figure.shot").forEach(fig => {
     const img = fig.querySelector("img");
     const z = document.createElement("button");
@@ -86,7 +78,7 @@ if (pd) {
   });
   const shut = () => { if (pd.open) pd.close(); };
   pd.querySelector(".dlgx").addEventListener("click", shut);
-  pd.addEventListener("click", e => { if (e.target === pd || e.target === pd.querySelector(".dlgin")) shut(); });
+  pd.addEventListener("click", e => { if (e.target === pd || e.target === pd.querySelector(".dlgin") || e.target === draw) shut(); });
 }
 /* For screenshots: ?open=1 shows MARLOW's phrase already open */
 if (new URLSearchParams(location.search).get("open") === "1") document.querySelectorAll(".roll").forEach(s => s.classList.add("open"));

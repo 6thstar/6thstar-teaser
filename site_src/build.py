@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.2"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.3"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -141,12 +141,11 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="for">for Shopify stores</p>
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
-    <div class="acts">{install()}
-      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-2.mp4" data-poster="/assets/whole-story-v4-2.jpg" data-vtt="/assets/whole-story-v4-2.vtt">Watch the film</button></div>
+    <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR spot, 32 seconds"
-       data-src="/assets/spot-v4-2.mp4" data-poster="/assets/spot-v4-2.jpg" data-vtt="/assets/spot-v4-2.vtt">
-    <img src="/assets/spot-v4-2.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
+       data-src="/assets/spot-v4-3.mp4" data-poster="/assets/spot-v4-3.jpg" data-vtt="/assets/spot-v4-3.vtt">
+    <img src="/assets/spot-v4-3.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
@@ -191,7 +190,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <h2>6thSTAR reads your returns, reviews and product copy <span class="nb">and reveals what shoppers would only learn after delivery.</span></h2>
     <h3>6thSTAR reads your store.</h3>
     <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages, reviews and returns.</p>
-    <div class="diagrams">{SOURCES_SVG}{POINT_SVG}</div>
+    <div class="diagrams zoomable" role="button" tabindex="0" aria-label="Enlarge the diagram">{SOURCES_SVG}{POINT_SVG}</div>
     <h3>6thSTAR finds the one thing shoppers don't expect.</h3>
     <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
   </div>
@@ -209,7 +208,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">You choose the channels: every AI shopper, product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Gorgias. Instagram is coming soon.</p>
   </div>
   <div class="pic"><figure class="card shot"><img src="/assets/channels-v4.jpg" alt="6thSTAR's Channels screen: the AI shoppers card (Every AI shopper), then Product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Instagram, Gorgias" width="1600" height="797" loading="lazy"></figure>
-    <div class="chan-wide">{CHANNELS_SVG}</div>
+    <div class="chan-wide zoomable" role="button" tabindex="0" aria-label="Enlarge the diagram">{CHANNELS_SVG}</div>
     <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul>{"".join(f"<li>{c.replace('&', '&amp;')}{' · coming soon' if c in _SOON else ''}</li>" for c in _CH)}</ul></div></div>
 </div></section>
 
@@ -238,8 +237,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-2.mp4" data-poster="/assets/how-to-install-v4-2.jpg" data-vtt="/assets/how-to-install-v4-2.vtt">
-    <img src="/assets/how-to-install-v4-2.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-3.mp4" data-poster="/assets/how-to-install-v4-3.jpg" data-vtt="/assets/how-to-install-v4-3.vtt">
+    <img src="/assets/how-to-install-v4-3.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
@@ -257,8 +256,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
 </div></section>
 
 </div>
-<dialog class="filmdlg" aria-label="The Whole Story"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button></div></dialog>
-<dialog class="picdlg" aria-label="The picture, enlarged"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""></div></dialog>
+<dialog class="picdlg" aria-label="The picture, enlarged"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""><div class="bigdraw"></div></div></dialog>
 """ + FOOT
 
 # ── /beta ──

@@ -136,6 +136,16 @@ h3{font-size:18px;font-weight:500;margin:20px 0 4px}
 /* A picture, enlarged */
 .picdlg .dlgin{position:relative;max-width:94vw}
 .picdlg img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;border-radius:10px;background:#fff}
+/* Diagrams enlarge like the screenshots (v4.3) */
+.picdlg [hidden]{display:none!important}
+.zoomable{position:relative;cursor:zoom-in;border-radius:10px}
+.zoomable:hover{background:#fafafa}
+.zoomable .zoom{position:absolute;right:4px;top:4px;background:rgba(255,255,255,.94);color:#000;border:1px solid var(--rule);border-radius:999px;font:400 13px "Roboto",sans-serif;padding:5px 11px;cursor:pointer;opacity:.85}
+.bigdraw{background:#fff;border-radius:10px;padding:28px 32px}
+.bigdraw.two{display:flex;gap:24px;align-items:center;width:min(90vw,1300px)}
+.bigdraw.two svg{width:50%;height:auto}
+.bigdraw.one{width:min(90vw,calc(80vh * 2.2),1300px)}
+.bigdraw.one svg{width:100%;height:auto}
 .shot .zoom{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.94);color:#000;border:1px solid var(--rule);border-radius:999px;font:400 13px "Roboto",sans-serif;padding:5px 11px;cursor:pointer;opacity:.85}
 .shot .zoom:hover{opacity:1;background:#fff}
 
