@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.1"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.2"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -122,8 +122,8 @@ QS = [
     qa("What appears on my page?", "A small 6thSTAR, right under your review stars. A shopper points at it (or taps it on a phone) and the 6thSTAR phrase opens. Nothing else on your page changes."),
     qa("Which themes work?", 'Themes with app blocks, such as Shopify\'s own Horizon: you place the 6thSTAR phrase under your review stars in the theme editor, and 6thSTAR\'s setup guide shows each click. On a theme without app blocks there\'s nothing to place; your star still shows.'),
     qa("What data does it read?", 'Your products, photos and descriptions; your orders and returns, with return reasons and the notes buyers write; your return policy; your reviews; and your public website, to write your brief. It doesn\'t ask Shopify for a buyer\'s name, email, phone number or address.'),
-    qa("How long until my 6thSTAR phrases are ready?", "Writing your 6thSTAR phrases depends on how many products you have. You read every 6thSTAR phrase before you turn 6thSTAR on."),   # v4.1: CC_MD_Website_Corrections_v4_1 item 1 (after Turn on, phrases update by themselves)   # v4.0: "Installing takes about 20 minutes" out (never measured; storyboard v1.2 item 7)
-    qa("Will it cost me sales?", "You stay in control. You read every 6thSTAR phrase before you turn it on, and you can hide any phrase, any time. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
+    qa("How long until my 6thSTAR phrases are ready?", "Writing your 6thSTAR phrases depends on how many products you have. You can read every 6thSTAR phrase before you turn 6thSTAR on."),   # v4.1: CC_MD_Website_Corrections_v4_1 item 1 (after Turn on, phrases update by themselves)   # v4.0: "Installing takes about 20 minutes" out (never measured; storyboard v1.2 item 7)
+    qa("Will it cost me sales?", "You stay in control. You can read every 6thSTAR phrase before you turn it on. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
     qa("What happens if I uninstall?", "Uninstall from 6thSTAR's Settings and it clears everything it added: the 6thSTAR phrase, the description sentences, the AI shoppers field and its records. If you uninstall from Shopify's own screen instead, the description sentences stay until you remove them."),
     qa("Who do I contact?", f'<a href="mailto:{CONTACT}">{CONTACT}</a>'),
 ]
@@ -142,10 +142,11 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}
-      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-1.mp4" data-poster="/assets/whole-story-v4-1.jpg" data-vtt="/assets/whole-story-v4-1.vtt">Watch the film</button></div>
+      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-2.mp4" data-poster="/assets/whole-story-v4-2.jpg" data-vtt="/assets/whole-story-v4-2.vtt">Watch the film</button></div>
   </div>
-  <div class="pic"><div class="spot"><video src="/assets/spot-v4-1.mp4" poster="/assets/spot-v4-1.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v4-1.vtt"></video>
-    <button class="sound" type="button" aria-pressed="false">Sound on</button></div></div>
+  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR spot, 32 seconds"
+       data-src="/assets/spot-v4-2.mp4" data-poster="/assets/spot-v4-2.jpg" data-vtt="/assets/spot-v4-2.vtt">
+    <img src="/assets/spot-v4-2.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
@@ -225,7 +226,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
   <div class="tiles tiles2">
     {tile("Your words, untouched.", "6thSTAR only adds. It never rewrites your copy.")}
     {tile("Your brand's voice.", "Your own praise words lead every 6thSTAR phrase, and you can edit them.")}
-    {tile("You see every phrase first.", "Read every 6thSTAR phrase before you turn it on. Hide any phrase, any time.")}
+    {tile("You see every phrase first.", "You can read every 6thSTAR phrase before you turn it on.")}
   </div>
 </div></section>
 
@@ -237,8 +238,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-1.mp4" data-poster="/assets/how-to-install-v4-1.jpg" data-vtt="/assets/how-to-install-v4-1.vtt">
-    <img src="/assets/how-to-install-v4-1.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-2.mp4" data-poster="/assets/how-to-install-v4-2.jpg" data-vtt="/assets/how-to-install-v4-2.vtt">
+    <img src="/assets/how-to-install-v4-2.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
@@ -257,6 +258,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
 
 </div>
 <dialog class="filmdlg" aria-label="The Whole Story"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button></div></dialog>
+<dialog class="picdlg" aria-label="The picture, enlarged"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""></div></dialog>
 """ + FOOT
 
 # ── /beta ──

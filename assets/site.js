@@ -1,4 +1,4 @@
-/* 6thSTAR site v4.0 (2026-12-07): one page in the Whole Story's order. A fresh script: v3.39's frames, Next links and
+/* 6thSTAR site v4.2 (2026-12-08): the spot waits for a click; pictures enlarge. v4.0 (2026-12-07): one page in the Whole Story's order. A fresh script: v3.39's frames, Next links and
    fitting code are gone; kept are the request switch, the films, MARLOW's star, the request form. */
 
 /* ── The one action. A single switch: set LISTING_APPROVED to true and fill LISTING_URL
@@ -22,20 +22,8 @@ const makeVideo = (src, poster, vtt) => {
   return v;
 };
 
-/* ── The opening: the spot plays in place with the sound off while it is on screen; "Sound on" turns the sound on.
-      Nothing moves for a visitor who asks for less motion: the spot waits for a click. ── */
-document.querySelectorAll(".spot").forEach(box => {
-  const v = box.querySelector("video"), b = box.querySelector(".sound");
-  if (still.matches) { v.controls = true; b.hidden = true; return; }
-  v.preload = "auto";
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 }).observe(v);
-  b.addEventListener("click", () => {
-    v.muted = !v.muted; b.setAttribute("aria-pressed", v.muted ? "false" : "true"); b.textContent = v.muted ? "Sound on" : "Sound off";
-    if (!v.muted) { v.currentTime = 0; v.controls = true; v.play().catch(() => {}); }
-  });
-});
-
-/* ── Films that play only when clicked (How to install): the cover, then the player; Restart brings the cover back ── */
+/* ── Films that play only when clicked (v4.2, Tracy: the spot too): the cover, then the player with its own controls
+      (play, pause, sound, full screen show when the pointer is over it); Restart brings the cover back ── */
 document.querySelectorAll(".film[data-src]").forEach(box => {
   const start = () => {
     if (box.dataset.started) return;
@@ -52,7 +40,7 @@ document.querySelectorAll(".film[data-src]").forEach(box => {
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
 });
 
-/* ── "Watch the film": the Whole Story, full screen; Close (or Esc) stops it ── */
+/* ── "Watch the film": the Whole Story in a window over the page; ✕ Close (or Esc, or a click outside) stops it ── */
 const dlg = document.querySelector(".filmdlg");
 document.querySelectorAll("[data-dialog-film]").forEach(b => b.addEventListener("click", () => {
   if (!dlg) { location.href = b.dataset.src; return; }
@@ -80,8 +68,26 @@ document.querySelectorAll(".roll").forEach(shot => {
   shot.addEventListener("mouseleave", () => set(false));
   hit.addEventListener("focus", () => set(true));
   hit.addEventListener("blur", () => set(false));
-  hit.addEventListener("click", e => { e.preventDefault(); if (Date.now() - opened < 500) return set(true); set(!shot.classList.contains("open")); });
+  hit.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (Date.now() - opened < 500) return set(true); set(!shot.classList.contains("open")); });
 });
+/* ── v4.2 (Tracy: "must be able to enlarge product card"): every picture opens larger on a click, or with its ⤢ button;
+      ✕ Close, Esc or a click outside shuts it ── */
+const pd = document.querySelector(".picdlg");
+if (pd) {
+  const big = pd.querySelector("img");
+  const open = img => { big.src = img.currentSrc || img.src; big.alt = img.alt; pd.showModal(); };
+  document.querySelectorAll("figure.shot").forEach(fig => {
+    const img = fig.querySelector("img");
+    const z = document.createElement("button");
+    z.type = "button"; z.className = "zoom"; z.textContent = "⤢ Enlarge"; z.setAttribute("aria-label", "Enlarge the picture");
+    z.addEventListener("click", e => { e.stopPropagation(); open(img); });
+    fig.appendChild(z);
+    img.addEventListener("click", () => open(img)); img.style.cursor = "zoom-in";
+  });
+  const shut = () => { if (pd.open) pd.close(); };
+  pd.querySelector(".dlgx").addEventListener("click", shut);
+  pd.addEventListener("click", e => { if (e.target === pd || e.target === pd.querySelector(".dlgin")) shut(); });
+}
 /* For screenshots: ?open=1 shows MARLOW's phrase already open */
 if (new URLSearchParams(location.search).get("open") === "1") document.querySelectorAll(".roll").forEach(s => s.classList.add("open"));
 
