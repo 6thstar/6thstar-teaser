@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.8"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.9"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -145,8 +145,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR spot, 32 seconds"
-       data-src="/assets/spot-v4-8.mp4" data-poster="/assets/spot-v4-8.jpg" data-vtt="/assets/spot-v4-8.vtt">
-    <img src="/assets/spot-v4-8.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
+       data-src="/assets/spot-v4-9.mp4" data-poster="/assets/spot-v4-9.jpg" data-vtt="/assets/spot-v4-9.vtt">
+    <img src="/assets/spot-v4-9.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
@@ -238,8 +238,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-8.mp4" data-poster="/assets/how-to-install-v4-8.jpg" data-vtt="/assets/how-to-install-v4-8.vtt">
-    <img src="/assets/how-to-install-v4-8.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-9.mp4" data-poster="/assets/how-to-install-v4-9.jpg" data-vtt="/assets/how-to-install-v4-9.vtt">
+    <img src="/assets/how-to-install-v4-9.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
