@@ -36,7 +36,7 @@ def head(title, desc):
 <link rel="icon" href="/assets/6thstar-mark-96.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/roboto-300-500.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VERSION[1:]}">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -58,7 +58,7 @@ FOOT = f"""</main>
   <span class="copy">&copy; 2026 Rosen Group, LLC</span>
   <span class="ver">Version {VERSION[1:]}</span>
 </div></footer>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v={VERSION[1:]}"></script>
 </body>
 </html>
 """
