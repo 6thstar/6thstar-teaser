@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.0"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.1"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -90,6 +90,7 @@ POINT_SVG = """<svg class="draw" viewBox="0 0 320 200" width="320" height="200" 
 
 # v4.0: the channels as the Channels screen lists them (storyboard v1.2, item 4): no ChatGPT, Copilot or open web
 _CH = ["Product page", "Description", "Every AI shopper", "Google & YouTube", "Facebook & Instagram Shop", "TikTok Shop", "Instagram", "Gorgias"]
+_SOON = {"Instagram"}   # v4.1: waits on Meta's approval of the app (mvp/channels.py _ig_state → coming_soon)
 def _channels_svg():
     rows = [34, 112, 190, 268]
     lines, boxes = [], []
@@ -97,8 +98,12 @@ def _channels_svg():
         left = i % 2 == 0; y = rows[i // 2]
         x = 8 if left else 452; w = 200
         lines.append(f'<path d="M{240 if left else 400} 168 L {x + w if left else x} {y + 22}"/>')
-        boxes.append(f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="22" fill="#fff" stroke="#cfcfcf"/><text x="{x + w / 2}" y="{y + 28}">{name.replace("&", "&amp;")}</text>')
-    return f"""<svg class="draw channels" viewBox="0 20 660 300" width="660" height="300" role="img" aria-label="The product record in the centre, with lines out to {', '.join(_CH).replace('&', 'and')}">
+        soon = name in _SOON   # v4.1 (CC_MD_Website_Corrections_v4_1 item 2): not switchable today → dashed, grey, "coming soon"
+        label = (name + " · coming soon") if soon else name
+        dash = ' stroke-dasharray="4 4"' if soon else ""
+        grey = ' fill="#8a8a8a" font-size="13.5"' if soon else ""
+        boxes.append(f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="22" fill="#fff" stroke="#cfcfcf"{dash}/><text x="{x + w / 2}" y="{y + 28}"{grey}>{label.replace("&", "&amp;")}</text>')
+    return f"""<svg class="draw channels" viewBox="0 20 660 300" width="660" height="300" role="img" aria-label="The product record in the centre, with lines out to {', '.join(c + (' (coming soon)' if c in _SOON else '') for c in _CH).replace('&', 'and')}">
   <g stroke="#bdbdbd" stroke-width="1.5" fill="none">{''.join(lines)}</g>
   <g font-family="Roboto, sans-serif" font-size="15" fill="#333" text-anchor="middle">{''.join(boxes)}
     <rect x="240" y="126" width="180" height="84" rx="14" fill="#fff8ec" stroke="#d9c39b"/>
@@ -117,8 +122,8 @@ QS = [
     qa("What appears on my page?", "A small 6thSTAR, right under your review stars. A shopper points at it (or taps it on a phone) and the 6thSTAR phrase opens. Nothing else on your page changes."),
     qa("Which themes work?", 'Themes with app blocks, such as Shopify\'s own Horizon: you place the 6thSTAR phrase under your review stars in the theme editor, and 6thSTAR\'s setup guide shows each click. On a theme without app blocks there\'s nothing to place; your star still shows.'),
     qa("What data does it read?", 'Your products, photos and descriptions; your orders and returns, with return reasons and the notes buyers write; your return policy; your reviews; and your public website, to write your brief. It doesn\'t ask Shopify for a buyer\'s name, email, phone number or address.'),
-    qa("How long until my 6thSTAR phrases are ready?", "Writing your 6thSTAR phrases depends on how many products you have. You read them before anything goes live."),   # v4.0: "Installing takes about 20 minutes" out (never measured; storyboard v1.2 item 7)
-    qa("Will it cost me sales?", "You stay in control. You read the 6thSTAR phrases before anything goes live, you can hide any phrase, and you can switch 6thSTAR off at any time. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
+    qa("How long until my 6thSTAR phrases are ready?", "Writing your 6thSTAR phrases depends on how many products you have. You read every 6thSTAR phrase before you turn 6thSTAR on."),   # v4.1: CC_MD_Website_Corrections_v4_1 item 1 (after Turn on, phrases update by themselves)   # v4.0: "Installing takes about 20 minutes" out (never measured; storyboard v1.2 item 7)
+    qa("Will it cost me sales?", "You stay in control. You read every 6thSTAR phrase before you turn it on, and you can hide any phrase, any time. Each phrase first confirms the shopper's choice, then adds the one thing worth knowing."),
     qa("What happens if I uninstall?", "Uninstall from 6thSTAR's Settings and it clears everything it added: the 6thSTAR phrase, the description sentences, the AI shoppers field and its records. If you uninstall from Shopify's own screen instead, the description sentences stay until you remove them."),
     qa("Who do I contact?", f'<a href="mailto:{CONTACT}">{CONTACT}</a>'),
 ]
@@ -137,9 +142,9 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}
-      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-0.mp4" data-poster="/assets/whole-story-v4-0.jpg" data-vtt="/assets/whole-story-v4-0.vtt">Watch the film</button></div>
+      <button class="btn ghost lg" type="button" data-dialog-film data-src="/assets/whole-story-v4-1.mp4" data-poster="/assets/whole-story-v4-1.jpg" data-vtt="/assets/whole-story-v4-1.vtt">Watch the film</button></div>
   </div>
-  <div class="pic"><div class="spot"><video src="/assets/spot-v4-0.mp4" poster="/assets/spot-v4-0.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v4-0.vtt"></video>
+  <div class="pic"><div class="spot"><video src="/assets/spot-v4-1.mp4" poster="/assets/spot-v4-1.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="The 6thSTAR spot, 32 seconds"><track kind="captions" srclang="en" label="English" src="/assets/spot-v4-1.vtt"></video>
     <button class="sound" type="button" aria-pressed="false">Sound on</button></div></div>
 </div></section>
 
@@ -187,7 +192,6 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages, reviews and returns.</p>
     <div class="diagrams">{SOURCES_SVG}{POINT_SVG}</div>
     <h3>6thSTAR finds the one thing shoppers don't expect.</h3>
-    <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
   </div>
   <div class="pic"><figure class="card shot"><img src="/assets/connectors-v4.jpg" alt="6thSTAR's Connectors screen: signals coming in, 6thSTAR, one message going out; 48 of 109 signals on; Shopify, Fera and Loop connected" width="1600" height="488" loading="lazy"></figure>
@@ -201,37 +205,40 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="sub">Shared with every channel you choose.</p>
     <p class="body">Shoppers see it on your product page and in your description.</p>
     <p class="body">6thSTAR gives every AI shopper the same 6thSTAR phrase your shoppers see.</p>
-    <p class="body">You choose the channels: every AI shopper, product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Instagram, Gorgias.</p>
+    <p class="body">You choose the channels: every AI shopper, product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Gorgias. Instagram is coming soon.</p>
   </div>
   <div class="pic"><figure class="card shot"><img src="/assets/channels-v4.jpg" alt="6thSTAR's Channels screen: the AI shoppers card (Every AI shopper), then Product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Instagram, Gorgias" width="1600" height="797" loading="lazy"></figure>
     <div class="chan-wide">{CHANNELS_SVG}</div>
-    <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul>{"".join(f"<li>{c.replace('&', '&amp;')}</li>" for c in _CH)}</ul></div></div>
+    <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul>{"".join(f"<li>{c.replace('&', '&amp;')}{' · coming soon' if c in _SOON else ''}</li>" for c in _CH)}</ul></div></div>
 </div></section>
 
 <section class="sec" id="get"><div class="in">
   <div class="beats reveal">{FLY(["Fewer surprises.", "Less disappointment.", "Fewer returns.", "More trust."])}</div>
   <h2>Close the gap, and trust follows.</h2>
   <p class="sub">Be right, product after product, and shoppers and the AI shoppers that choose for them learn to rely on you.</p>
+  <p class="aim">What 6thSTAR aims for</p>
   <div class="tiles">
-    {tile("Lower returns.", "Fewer surprises, fewer boxes coming back.")}
-    {tile("More shopper trust.", "What arrives is what they expected.")}
-    {tile("More AI-shopper trust.", "Agents read what buyers kept, not only what they said.")}
+    {tile("Fewer boxes coming back.", "Fewer surprises, fewer boxes coming back.")}
+    {tile("Shoppers get what they expected.", "What arrives is what they expected.")}
+    {tile("AI shoppers read what buyers kept.", "Agents read what buyers kept, not only what they said.")}
+  </div>
+  <div class="tiles tiles2">
     {tile("Your words, untouched.", "6thSTAR only adds. It never rewrites your copy.")}
     {tile("Your brand's voice.", "Your own praise words lead every 6thSTAR phrase, and you can edit them.")}
-    {tile("You sign off.", "You read every 6thSTAR phrase before it goes live.")}
+    {tile("You see every phrase first.", "Read every 6thSTAR phrase before you turn it on. Hide any phrase, any time.")}
   </div>
 </div></section>
 
 <section class="sec" id="story"><div class="in row flip">
   <div class="txt">
-    <h2>How to install 6thSTAR.</h2>
+    <h2>How to install 6thSTAR</h2>
     <p class="sub">Seven steps, right inside your Shopify admin. Each one has a guide.</p>
     <p class="body signup">Sign up for 6thSTAR</p>
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-0.mp4" data-poster="/assets/how-to-install-v4-0.jpg" data-vtt="/assets/how-to-install-v4-0.vtt">
-    <img src="/assets/how-to-install-v4-0.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-1.mp4" data-poster="/assets/how-to-install-v4-1.jpg" data-vtt="/assets/how-to-install-v4-1.vtt">
+    <img src="/assets/how-to-install-v4-1.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">

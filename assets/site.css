@@ -113,6 +113,10 @@ h3{font-size:18px;font-weight:500;margin:20px 0 4px}
 .tiles{display:grid;grid-template-columns:1fr;gap:22px 36px;margin-top:28px}
 @media (min-width:640px){.tiles{grid-template-columns:1fr 1fr}}
 @media (min-width:960px){.tiles{grid-template-columns:repeat(3,1fr)}}
+/* v4.1: the three aims sit under their own label; the other three follow apart (CC_MD_Website_Corrections_v4_1 item 3) */
+.aim{margin:30px 0 0;font-size:17px;font-weight:500;color:#111}
+.aim + .tiles{margin-top:14px}
+.tiles2{margin-top:34px;padding-top:30px;border-top:1px solid #ececec}
 .tile h3{margin-top:0}
 .tile p{font-size:16.5px}
 
