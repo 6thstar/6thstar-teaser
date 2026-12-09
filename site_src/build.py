@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.9"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.10"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -134,7 +134,7 @@ RETURN_LINE = "Hassle Free - returns accepted within 30 days of delivery…"   #
 FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
 HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores",
-            "6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.") + f"""
+            "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
 <div class="story">
 
 <section class="sec hero" id="top"><div class="in row">
@@ -142,30 +142,30 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <h1>…the disappointment reduction add-on…</h1>
     <p class="for">for Shopify stores</p>
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
-    <p class="body">6thSTAR adds one short, true phrase right under your review stars, so shoppers know what to expect when they buy.</p>
+    <p class="body">6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}</div>
   </div>
-  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR spot, 32 seconds"
-       data-src="/assets/spot-v4-9.mp4" data-poster="/assets/spot-v4-9.jpg" data-vtt="/assets/spot-v4-9.vtt">
-    <img src="/assets/spot-v4-9.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
+  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR film, 57 seconds"
+       data-src="/assets/option-b-v1-0.mp4" data-poster="/assets/option-b-v1-0.jpg" data-vtt="/assets/option-b-v1-0.vtt">
+    <img src="/assets/option-b-v1-0.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
   <div class="txt">
-    <h2>Most returns start with a surprise.</h2>
-    <p class="sub">The product was fine. The expectation wasn't.</p>
-    <h3>A missed expectation comes back</h3>
-    <p class="body">Not because it's faulty, just not what they expected. The margin goes back with the box.</p>
+    <h2>Returns are expensive.</h2>
+    <p class="sub">The margin goes back with the box.</p>
+    <h3>Most returns start with an unwelcome surprise.</h3>
+    <p class="body">Not because the product is faulty, just not what the shopper expected.</p>
   </div>
-  <div class="pic"><div class="card words4 reveal">{FLY(["Fit.", "Feel.", "Color.", "Quality."])}</div></div>
+  <div class="pic"><div class="card words4 stack reveal"><div class="col4"><p class="lead4">The surprise is usually one of these:</p>{FLY(["Fit", "Feel", "Color", "Quality"], " dot")}</div></div></div>
 </div></section>
 
 <section class="sec" id="moment"><div class="in row">
   <div class="txt">
-    <h2>One true phrase, at the moment shoppers decide.</h2>
-    <p class="sub">Every shopper decides in seconds. The photo. The stars. The price.</p>
+    <h2>What if you could catch it before the sale?</h2>
+    <p class="sub">A shopper finds your product online. They look at the photo. The price. The reviews. Then they decide.</p>
     <h3>Shoppers decide in seconds</h3>
-    <p class="body">The photo, the stars and the price form an impression before a word is read.</p>
+    <p class="body">The photo, the price and the reviews form an impression before a word is read.</p>
     <h3>The impression becomes the yardstick</h3>
     <p class="body">Whatever arrives is judged against what the shopper expected.</p>
     <p class="body">There's one moment that matters: just before the shopper decides. After it, the expectation has hardened. Before it, one true thing can still shape it.</p>
@@ -175,8 +175,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
 
 <section class="sec" id="phrase"><div class="in row flip">
   <div class="txt">
-    <h2>6thSTAR sets the right expectation before your customer buys.</h2>
-    <h3>Right under your review stars.</h3>
+    <h2>6thSTAR adds one true phrase, right under your review stars.</h2>
+    <h3>The right expectation, before your customer buys.</h3>
     <p class="body">6thSTAR tells the truth, the way a friend would: "{LINE}"</p>
     <p class="sub try"><span class="hov">Point at the star.</span><span class="tap">Tap the star.</span></p>
   </div>
@@ -239,8 +239,8 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-9.mp4" data-poster="/assets/how-to-install-v4-9.jpg" data-vtt="/assets/how-to-install-v4-9.vtt">
-    <img src="/assets/how-to-install-v4-9.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-10.mp4" data-poster="/assets/how-to-install-v4-10.jpg" data-vtt="/assets/how-to-install-v4-10.vtt">
+    <img src="/assets/how-to-install-v4-10.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">

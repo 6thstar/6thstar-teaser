@@ -197,3 +197,8 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .mini.shoe{max-width:600px}
 .mini.shoe .line-pop{left:54.5%;right:auto;top:63%;width:43%;white-space:normal}
 @media (max-width:700px){.mini.shoe .frame{padding-bottom:46px}.mini.shoe .line-pop{position:static;display:block;margin:6px 4% 0;width:auto}.mini.shoe .zoom{top:auto;bottom:10px}}
+/* v4.10 (Tracy 2026-12-09, Option B): "The surprise is usually one of these:", then each word on its own line after an orange dot */
+.words4.stack{flex-direction:column}
+.words4 .col4{display:flex;flex-direction:column;align-items:flex-start;gap:.18em;text-align:left}
+.words4 .lead4{font-size:.62em;margin:0 0 .35em;opacity:1}
+.words4 .fly.dot::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#ff9900;margin-right:.5em;vertical-align:.14em}
