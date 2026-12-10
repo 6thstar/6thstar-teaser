@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.14"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.15"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -28,7 +28,7 @@ def head(title, desc):
 <meta property="og:image" content="https://6thstar.us/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Reduce returns and build trust. 6thSTAR, the disappointment reduction add-on for Shopify stores: the 6thSTAR phrase on a product page">
+<meta property="og:image:alt" content="Reduce returns and build trust. 6thSTAR, the returns reduction add-on for Shopify stores: the 6thSTAR phrase on a product page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -132,21 +132,21 @@ QS = [
 
 FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
-HOME = head("6thSTAR — Reduce returns and build trust. The disappointment reduction add-on for Shopify stores",
+HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction add-on for Shopify stores",
             "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
 <div class="story">
 
 <section class="sec hero" id="top"><div class="in row">
   <div class="txt">
     <h1>Reduce returns and build trust.</h1>
-    <p class="for">6thSTAR, the disappointment reduction add-on for Shopify stores</p>
+    <p class="for">6thSTAR, the returns reduction add-on for Shopify stores</p>
     <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
     <p class="body">6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR film, 68 seconds"
-       data-src="/assets/option-b-v1-2.mp4" data-poster="/assets/option-b-v1-2.jpg" data-vtt="/assets/option-b-v1-2.vtt">
-    <img src="/assets/option-b-v1-2.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
+       data-src="/assets/option-b-v1-3.mp4" data-poster="/assets/option-b-v1-3.jpg" data-vtt="/assets/option-b-v1-3.vtt">
+    <img src="/assets/option-b-v1-3.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
 
 <section class="sec" id="why"><div class="in row flip">
@@ -235,8 +235,8 @@ HOME = head("6thSTAR — Reduce returns and build trust. The disappointment redu
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-14.mp4" data-poster="/assets/how-to-install-v4-14.jpg" data-vtt="/assets/how-to-install-v4-14.vtt">
-    <img src="/assets/how-to-install-v4-14.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-15.mp4" data-poster="/assets/how-to-install-v4-15.jpg" data-vtt="/assets/how-to-install-v4-15.vtt">
+    <img src="/assets/how-to-install-v4-15.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
