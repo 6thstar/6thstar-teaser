@@ -145,7 +145,7 @@ HOME = head("6thSTAR — the disappointment reduction add-on for Shopify stores"
     <p class="body">6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.</p>
     <div class="acts">{install()}</div>
   </div>
-  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR film, 57 seconds"
+  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR film, 59 seconds"
        data-src="/assets/option-b-v1-0.mp4" data-poster="/assets/option-b-v1-0.jpg" data-vtt="/assets/option-b-v1-0.vtt">
     <img src="/assets/option-b-v1-0.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
 </div></section>
