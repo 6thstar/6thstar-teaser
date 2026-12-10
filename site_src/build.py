@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.13"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.14"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -28,7 +28,7 @@ def head(title, desc):
 <meta property="og:image" content="https://6thstar.us/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="…the disappointment reduction add-on… for Shopify stores: the 6thSTAR phrase on a product page">
+<meta property="og:image:alt" content="Reduce returns and build trust. 6thSTAR, the disappointment reduction add-on for Shopify stores: the 6thSTAR phrase on a product page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -130,7 +130,6 @@ QS = [
     qa("Who do I contact?", f'<a href="mailto:{CONTACT}">{CONTACT}</a>'),
 ]
 
-RETURN_LINE = "Hassle Free - returns accepted within 30 days of delivery…"   # MARLOW's rollover on 6thstar-sample shows the store's return policy under the phrase
 FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
 HOME = head("6thSTAR — Reduce returns and build trust. The disappointment reduction add-on for Shopify stores",
@@ -170,7 +169,7 @@ HOME = head("6thSTAR — Reduce returns and build trust. The disappointment redu
     <p class="body">Whatever arrives is judged against what the shopper expected.</p>
     <p class="body">There's one moment that matters: just before the shopper decides. After it, the expectation has hardened. Before it, one true thing can still shape it.</p>
   </div>
-  <div class="pic"><figure class="card shot"><img src="/assets/marlow-moment-v4.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the photo, the price and the review stars marked, and the 6thSTAR ringed under the stars" width="1600" height="795" loading="lazy"></figure></div>
+  <div class="pic"><figure class="card shot"><img src="/assets/marlow-moment-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the photo, the price and the review stars marked; the 6thSTAR phrase, open under the stars, is ringed with them" width="1600" height="854" loading="lazy"></figure></div>
 </div></section>
 
 <section class="sec" id="phrase"><div class="in row flip">
@@ -178,12 +177,9 @@ HOME = head("6thSTAR — Reduce returns and build trust. The disappointment redu
     <h2>6thSTAR adds one true phrase, right under your review stars.</h2>
     <h3>The right expectation, before your customer buys.</h3>
     <p class="body">6thSTAR tells the truth, the way a friend would: "{LINE}"</p>
-    <p class="sub try"><span class="hov">Point at the star.</span><span class="tap">Tap the star.</span></p>
   </div>
-  <div class="pic"><figure class="card shot roll">
-    <img src="/assets/marlow-page-v4.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the 6thSTAR under the review stars" width="1600" height="795" loading="lazy">
-    <button class="star-hit" type="button" aria-expanded="false" aria-label="Open the 6thSTAR phrase"></button>
-    <div class="pop" role="tooltip"><p>{LINE}</p><p>{RETURN_LINE}</p></div>
+  <div class="pic"><figure class="card shot">   <!-- v4.14 (Mathieu's notes 3 and 5): MARLOW as 6thstar-sample shows it, the phrase open, only the product phrase; no rollover, no Phrase 2 -->
+    <img src="/assets/marlow-page-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the 6thSTAR phrase open under the review stars: Great trainer… runs a little narrow across the foot…" width="1600" height="854" loading="lazy">
   </figure></div>
 </div></section>
 
@@ -197,7 +193,7 @@ HOME = head("6thSTAR — Reduce returns and build trust. The disappointment redu
     <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
   </div>
   <div class="pic"><figure class="card shot"><img src="/assets/connectors-v4.jpg" alt="6thSTAR's Connectors screen: signals coming in, 6thSTAR, one message going out; 48 of 109 signals on; Shopify, Fera and Loop connected" width="1600" height="488" loading="lazy"></figure>
-    <figure class="card shot mini shoe"><div class="frame"><img src="/assets/marlow-card-v4-6.jpg" alt="MARLOW SUEDE TRAINER TAN: the shoe, the title, the price and the review stars, with the 6thSTAR phrase open under them" width="1180" height="420" loading="lazy"><div class="line-pop">{LINE}</div></div></figure></div>
+    <figure class="card shot mini shoe"><div class="frame"><img src="/assets/marlow-card-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN: the shoe, the title, the price and the review stars, with the 6thSTAR phrase open under them" width="1180" height="420" loading="lazy"></div></figure></div>   <!-- v4.14: the picture carries the open phrase itself; the drawn pop-up is out -->
 </div></section>
 
 <section class="sec" id="ai"><div class="in row flip">
@@ -239,8 +235,8 @@ HOME = head("6thSTAR — Reduce returns and build trust. The disappointment redu
     <div class="acts">{install()}</div>
   </div>
   <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/how-to-install-v4-13.mp4" data-poster="/assets/how-to-install-v4-13.jpg" data-vtt="/assets/how-to-install-v4-13.vtt">
-    <img src="/assets/how-to-install-v4-13.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
+       data-src="/assets/how-to-install-v4-14.mp4" data-poster="/assets/how-to-install-v4-14.jpg" data-vtt="/assets/how-to-install-v4-14.vtt">
+    <img src="/assets/how-to-install-v4-14.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
 </div></section>
 
 <section class="sec" id="questions"><div class="in qa2">
