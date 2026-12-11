@@ -43,9 +43,7 @@ def head(title, desc):
 <header class="top"><div class="in">
   <a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72"></a>
   <nav>
-    <a class="txt" href="/#how">How it works</a>
-    <a class="txt" href="/#ai">All channels</a>
-    <a class="txt" href="/#story">How to install</a>
+    <a class="txt" href="/#install">Inside Shopify</a>
     <a class="txt" href="/#questions">Questions / About</a>
   </nav>
 </div></header>
@@ -132,114 +130,75 @@ QS = [
 
 FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
+# ── home: v4.16 (Tracy 2026-12-11: "the actual website is supposed to capture the Shopify admin panel so it looks like you are in Shopify";
+#    storyboard v1.0 approved: "Yes, build it as v4.16"). Real screens of 6thSTAR in the Shopify admin of 6thstar-install-walk;
+#    the 6thSTAR menu in the picture is clickable. Every page's words are in the HTML (search engines, no script).
+ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, words, alt
+    ("install", 448, "Install", "Reduce returns and build trust.",
+     "6thSTAR, the returns reduction add-on for Shopify stores. Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.",
+     "6thSTAR in the Shopify admin: the seven install steps, all done"),
+    ("connectors", 470, "Live connectors", "What comes in",
+     "Shopify brings in your catalog, orders and returns. Review, returns and survey apps sharpen what 6thSTAR finds. 6thSTAR only reads them; it never writes to them.",
+     "6thSTAR Connectors: Shopify connected, with review, returns and survey apps"),
+    ("channels", 493, "Live channels", "One message, every channel you choose",
+     "The 6thSTAR phrase goes on your product pages first. AI shoppers, Google & YouTube, Facebook & Instagram Shop, TikTok Shop and Gorgias follow when you choose, and you preview first.",
+     "6thSTAR Channels: product pages on, and every other channel you can activate"),
+    ("products", 516, "Live products", "One true phrase, product by product",
+     "6thSTAR reads your returns, reviews, product copy and photos, and reveals what shoppers would only learn after delivery. You can read every 6thSTAR phrase before you turn 6thSTAR on.",
+     "6thSTAR Live products: what 6thSTAR found for a trainer, and its 6thSTAR phrase"),
+    ("product-page", 516, "Live products", "What shoppers see",
+     "One true phrase, right under your review stars: “Terrific trainer… runs a little narrow across the ball of the foot…”. The + opens the evidence.",
+     "The product page as shoppers see it, with the 6thSTAR phrase under the price"),
+    ("results", 538, "Live results", "Returns now, and the forecast",
+     "Live results shows your returns, what they cost, and the forecast. You set the what-if.",
+     "6thSTAR Live results: returns now, the forecast and the what-if"),
+    ("settings", 561, "Settings", "Your store, your settings",
+     "You choose when 6thSTAR speaks, its colour, and what a return costs. Next on the roadmap: more choices in Settings and Live results.",
+     "6thSTAR Settings: when 6thSTAR speaks, its colour and the cost of a return"),
+]
+_MENU = [("install", "Install"), ("connectors", "Live connectors"), ("channels", "Live channels"),
+         ("products", "Live products"), ("results", "Live results"), ("settings", "Settings")]
+
+def _adm_hot(i, a):
+    y = a[1]
+    return (f'<a class="hot" href="#{a[0]}" data-go="{i}" aria-label="{a[2]}" '
+            f'style="left:{10/14.56:.3f}%;top:{(y-11)/8.29:.3f}%;width:{146/14.56:.3f}%;height:{22/8.29:.3f}%"></a>')
+
+def _adm_imgs():
+    out = []
+    for i, a in enumerate(ADMIN):
+        extra = ' class="on"' if i == 0 else ' loading="lazy"'
+        out.append(f'<img src="/assets/admin-{a[0]}-v4-16.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
+    return "".join(out)
+
+def _adm_page(i, a):
+    return (f'<section class="apage{" on" if i == 0 else ""}" id="{a[0]}" data-i="{i}">'
+            f'<{"h1" if i == 0 else "h2"}>{a[3]}</{"h1" if i == 0 else "h2"}><p>{a[4]}</p></section>')
+
+FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-film="/assets/{src}.mp4" data-vtt="/assets/{src}.vtt" '
+                                 f'aria-label="Play {label}">▶ {label} <span class="secs">{secs}</span></button>')
+
 HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction add-on for Shopify stores",
             "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
+<div class="adm" id="admin">
+  <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
+  <div class="screen" id="screen">
+    {_adm_imgs()}
+    {"".join(_adm_hot(i, a) for i, a in enumerate(ADMIN) if a[0] != "product-page")}
+  </div>
+  <nav class="menu" aria-label="6thSTAR in the Shopify admin">{"".join(f'<a href="#{k}" data-go="{[a[0] for a in ADMIN].index(k)}">{l}</a>' for k, l in _MENU)}</nav>
+  <div class="cap">
+    <div class="pages">{"".join(_adm_page(i, a) for i, a in enumerate(ADMIN))}<div class="steps"><button class="step" type="button" data-step="-1" aria-label="Back">‹ Back</button><div class="dots">{"".join(f'<button type="button" data-go="{i}" aria-label="Screen {i+1}"></button>' for i in range(len(ADMIN)))}</div><button class="step" type="button" data-step="1" aria-label="Next">Next ›</button></div></div>
+    <div class="acts">
+      {FILM("option-b-v1-3", "The 6thSTAR film", "68 s")}
+      {FILM("install-walk-v1-3", "How to install", "1:53")}
+      {install()}
+    </div>
+  </div>
+</div>
+<dialog class="filmdlg" aria-label="Film"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></dialog>
+
 <div class="story">
-
-<section class="sec hero" id="top"><div class="in row">
-  <div class="txt">
-    <h1>Reduce returns and build trust.</h1>
-    <p class="for">6thSTAR, the returns reduction add-on for Shopify stores</p>
-    <p class="body">Stars tell what buyers said. Returns tell what they kept.</p>
-    <p class="body">6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.</p>
-    <div class="acts">{install()}</div>
-  </div>
-  <div class="pic"><div class="film card spot" role="button" tabindex="0" aria-label="Play the 6thSTAR film, 68 seconds"
-       data-src="/assets/option-b-v1-3.mp4" data-poster="/assets/option-b-v1-3.jpg" data-vtt="/assets/option-b-v1-3.vtt">
-    <img src="/assets/option-b-v1-3.jpg" alt="The 6thSTAR mark" width="1920" height="1080"><span class="play">▶ Play</span></div></div>
-</div></section>
-
-<section class="sec" id="why"><div class="in row flip">
-  <div class="txt">
-    <h2>Returns are expensive.</h2>
-    <p class="sub">The margin goes back with the box.</p>
-    <h3>Most returns start with an unwelcome surprise.</h3>
-    <p class="body">Not because the product is faulty, just not what the shopper expected.</p>
-  </div>
-  <div class="pic"><div class="card words4 stack reveal"><div class="col4"><p class="lead4">The surprise is usually one of these:</p>{FLY(["Fit", "Feel", "Color", "Quality"], " dot")}</div></div></div>
-</div></section>
-
-<section class="sec" id="moment"><div class="in row">
-  <div class="txt">
-    <h2>What if you could catch it before the sale?</h2>
-    <p class="sub">A shopper finds your product online. They look at the photo. The price. The reviews. Then they decide.</p>
-    <h3>Shoppers decide in seconds</h3>
-    <p class="body">The photo, the price and the reviews form an impression before a word is read.</p>
-    <h3>The impression becomes the yardstick</h3>
-    <p class="body">Whatever arrives is judged against what the shopper expected.</p>
-    <p class="body">There's one moment that matters: just before the shopper decides. After it, the expectation has hardened. Before it, one true thing can still shape it.</p>
-  </div>
-  <div class="pic"><figure class="card shot"><img src="/assets/marlow-moment-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the photo, the price and the review stars marked; the 6thSTAR phrase, open under the stars, is ringed with them" width="1600" height="854" loading="lazy"></figure></div>
-</div></section>
-
-<section class="sec" id="phrase"><div class="in row flip">
-  <div class="txt">
-    <h2>6thSTAR adds one true phrase, right under your review stars.</h2>
-    <h3>The right expectation, before your customer buys.</h3>
-    <p class="body">6thSTAR tells the truth, the way a friend would: "{LINE}"</p>
-  </div>
-  <div class="pic"><figure class="card shot">   <!-- v4.14 (Mathieu's notes 3 and 5): MARLOW as 6thstar-sample shows it, the phrase open, only the product phrase; no rollover, no Phrase 2 -->
-    <img src="/assets/marlow-page-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN on 6thstar-sample, with the 6thSTAR phrase open under the review stars: Great trainer… runs a little narrow across the foot…" width="1600" height="854" loading="lazy">
-  </figure></div>
-</div></section>
-
-<section class="sec" id="how"><div class="in row">
-  <div class="txt">
-    <h2>6thSTAR reads your returns, reviews, product copy and photos <span class="nb">and reveals what shoppers would only learn after delivery.</span></h2>
-    <h3>6thSTAR reads your store.</h3>
-    <p class="body">Over 100 signals compare everything shoppers are promised before they buy with what buyers experienced after: your product pages and photos, reviews and returns.</p>
-    <div class="diagrams zoomable" role="button" tabindex="0" aria-label="Enlarge the diagram">{SOURCES_SVG}{POINT_SVG}</div>
-    <h3>6thSTAR finds the one thing shoppers don't expect.</h3>
-    <p class="sub">Your product's promise, checked against your returns, reviews and over 100 signals.</p>
-  </div>
-  <div class="pic"><figure class="card shot"><img src="/assets/connectors-v4.jpg" alt="6thSTAR's Connectors screen: signals coming in, 6thSTAR, one message going out; 48 of 109 signals on; Shopify, Fera and Loop connected" width="1600" height="488" loading="lazy"></figure>
-    <figure class="card shot mini shoe"><div class="frame"><img src="/assets/marlow-card-v4-14.jpg" alt="MARLOW SUEDE TRAINER TAN: the shoe, the title, the price and the review stars, with the 6thSTAR phrase open under them" width="1180" height="420" loading="lazy"></div></figure></div>   <!-- v4.14: the picture carries the open phrase itself; the drawn pop-up is out -->
-</div></section>
-
-<section class="sec" id="ai"><div class="in row flip">
-  <div class="txt">
-    <h2>Your 6thSTAR phrase, everywhere it's read.</h2>
-    <p class="sub">Every shopper. Every AI shopper.</p>
-    <p class="sub">Shared with every channel you choose.</p>
-    <p class="body">Shoppers see it on your product page and in your description.</p>
-    <p class="body">6thSTAR gives every AI shopper the same 6thSTAR phrase your shoppers see.</p>
-    <p class="body">You choose the channels: every AI shopper, product pages, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop, Gorgias. Instagram is coming soon.</p>
-  </div>
-  <div class="pic"><figure class="card shot"><img src="/assets/channels-v4-4.jpg" alt="6thSTAR's Channels screen: the AI shoppers card (Every AI shopper), then Product pages (on), Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and Gorgias; Instagram, Zendesk, Re:amaze, Klaviyo and Attentive are coming soon" width="1600" height="740" loading="lazy"></figure>
-    <div class="chan-wide zoomable" role="button" tabindex="0" aria-label="Enlarge the diagram">{CHANNELS_SVG}</div>
-    <div class="chan-list" aria-hidden="true"><p class="rec">Product record</p><ul>{"".join(f"<li>{c.replace('&', '&amp;')}{' · coming soon' if c in _SOON else ''}</li>" for c in _CH)}</ul></div></div>
-</div></section>
-
-<section class="sec" id="get"><div class="in">
-  <div class="beats reveal">{FLY(["Fewer surprises.", "Less disappointment.", "Fewer returns.", "More trust."])}</div>
-  <h2>Close the gap, and trust follows.</h2>
-  <p class="sub">Be right, product after product, and shoppers and the AI shoppers that choose for them learn to rely on you.</p>
-  <p class="aim">What 6thSTAR aims for</p>
-  <div class="tiles">
-    {tile("Fewer boxes coming back.", "Fewer surprises, fewer boxes coming back.")}
-    {tile("Shoppers get what they expected.", "What arrives is what they expected.")}
-    {tile("AI shoppers read what buyers kept.", "Agents read what buyers kept, not only what they said.")}
-  </div>
-  <div class="tiles tiles2">
-    {tile("Your words, untouched.", "6thSTAR only adds. It never rewrites your copy.")}
-    {tile("Your brand's voice.", "Your own praise words lead every 6thSTAR phrase, and you can edit them.")}
-    {tile("You see every phrase first.", "You can read every 6thSTAR phrase before you turn it on.")}
-  </div>
-</div></section>
-
-<!-- v4.16 (Tracy 2026-12-11: "the website was supposed to be the Shopify Admin flow with left column nav"): How to install plays Install Walk v1.3, the real admin walk -->
-<section class="sec" id="story"><div class="in row flip">
-  <div class="txt">
-    <h2>How to install 6thSTAR</h2>
-    <p class="sub">Seven steps, right inside your Shopify admin. Each one has a guide.</p>
-    <p class="body signup">Sign up for 6thSTAR</p>
-    <div class="acts">{install()}</div>
-  </div>
-  <div class="pic"><div class="film card" role="button" tabindex="0" aria-label="Watch How to install 6thSTAR"
-       data-src="/assets/install-walk-v1-3.mp4" data-poster="/assets/install-walk-v1-3.jpg" data-vtt="/assets/install-walk-v1-3.vtt">
-    <img src="/assets/install-walk-v1-3.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play">Watch how to install</span></div></div>
-</div></section>
-
 <section class="sec" id="questions"><div class="in qa2">
   <div class="faq2">
     <h2>Questions</h2>
@@ -253,9 +212,42 @@ HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction a
     <p class="about-date">November, 2026</p>
   </div>
 </div></section>
-
 </div>
-<dialog class="picdlg" aria-label="The picture, enlarged"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""><div class="bigdraw"></div></div></dialog>
+<script>
+(() => {{
+  const imgs = [...document.querySelectorAll("#screen img")], pages = [...document.querySelectorAll(".apage")],
+        dots = [...document.querySelectorAll(".dots button")], menu = [...document.querySelectorAll(".menu a")], ids = pages.map(p => p.id);
+  const MENU_OF = {{"product-page": "products"}};
+  let cur = 0;
+  function show(i, push) {{
+    cur = (i + pages.length) % pages.length;
+    imgs.forEach((im, k) => im.classList.toggle("on", k === cur));
+    pages.forEach((p, k) => p.classList.toggle("on", k === cur));
+    dots.forEach((d, k) => d.classList.toggle("on", k === cur));
+    const m = MENU_OF[ids[cur]] || ids[cur];
+    menu.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + m));
+    if (push) history.replaceState(null, "", cur ? "#" + ids[cur] : location.pathname);
+  }}
+  document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {{ e.preventDefault(); show(+a.dataset.go, true); }}));
+  document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => show(cur + +b.dataset.step, true)));
+  addEventListener("keydown", e => {{ if (dlg.open || /INPUT|TEXTAREA|SUMMARY/.test(document.activeElement.tagName)) return;
+    if (e.key === "ArrowRight") show(cur + 1, true); if (e.key === "ArrowLeft") show(cur - 1, true); }});
+  const dlg = document.querySelector(".filmdlg"), v = dlg.querySelector("video");
+  document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => {{
+    v.replaceChildren(); v.src = b.dataset.film;
+    const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t);   // captions are in the picture; the track stays off, as on the old page
+    dlg.showModal(); v.play();
+  }}));
+  const shut = () => {{ v.pause(); v.removeAttribute("src"); v.load(); dlg.close(); }};
+  dlg.querySelector(".dlgx").addEventListener("click", shut);
+  dlg.addEventListener("click", e => {{ if (e.target === dlg) shut(); }});
+  dlg.addEventListener("cancel", e => {{ e.preventDefault(); shut(); }});
+  const fromHash = () => {{ const k = ids.indexOf(location.hash.slice(1)); if (k >= 0) {{ show(k, false); return true; }} return false; }};
+  if (!fromHash()) show(0, false);
+  else {{ const top = () => scrollTo(0, 0); top(); addEventListener("load", () => setTimeout(top, 0)); }}   // the admin is the top of the page
+  addEventListener("hashchange", () => {{ if (fromHash()) scrollTo(0, 0); }});
+}})();
+</script>
 """ + FOOT
 
 # ── /beta ──

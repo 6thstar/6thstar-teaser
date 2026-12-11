@@ -26,7 +26,7 @@ a{color:inherit}
 .top nav a.txt{text-decoration:none;color:var(--ink)}
 .top nav a.txt:hover{text-decoration:underline}
 @media (max-width:760px){.top nav{gap:12px;font-size:13px}.top nav a.txt{white-space:nowrap}.brand img{width:48px;height:48px}}
-@media (max-width:420px){.top nav a.txt[href="/#story"]{display:none}}
+/* v4.16: header has two links now */
 
 /* Buttons */
 .btn{display:inline-block;background:var(--gold);color:#000;text-decoration:none;font:500 16px "Roboto",sans-serif;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;white-space:nowrap}
@@ -202,3 +202,38 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .words4 .col4{display:flex;flex-direction:column;align-items:flex-start;gap:.18em;text-align:left}
 .words4 .lead4{font-size:.62em;margin:0 0 .35em;opacity:1}
 .words4 .fly.dot::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#ff9900;margin-right:.5em;vertical-align:.14em}
+
+/* v4.16: the home page is 6thSTAR inside the Shopify admin (real screens; the 6thSTAR menu in the picture is clickable) */
+.adm{--hdr:93px;--vh:100vh;background:#ebebeb;padding:14px var(--gutter) 6px;display:flex;flex-direction:column;align-items:center}
+.adm .strip{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.adm .strip .narrow{display:none}
+.adm .screen,.adm .cap,.adm .menu{width:min(100%,calc((var(--vh) - var(--hdr) - 240px)*1.7563));min-width:min(100%,760px)}
+.adm .screen{position:relative;aspect-ratio:1456/829;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);background:#000}
+.adm .screen img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .2s}
+.adm .screen img.on{opacity:1}
+.adm .hot{position:absolute;border-radius:6px}
+.adm .hot:hover,.adm .hot:focus-visible{outline:2px solid var(--gold);background:rgba(255,153,0,.16)}
+.adm .menu{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adm .menu a{font-size:14px;text-decoration:none;color:#000;background:#fff;border:1px solid #d4d4d4;border-radius:999px;padding:6px 12px}
+.adm .menu a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.adm .cap{display:flex;gap:28px;align-items:flex-start;justify-content:space-between;padding:16px 2px 18px}
+.adm .pages{flex:1;min-width:0}
+.adm .apage{display:none} .adm .apage.on{display:block}
+.adm .apage h1,.adm .apage h2{font-size:30px;font-weight:400;line-height:1.2;margin:0 0 6px}
+.adm .apage p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-2);max-width:820px}
+.adm .steps{display:flex;align-items:center;gap:14px;margin-top:12px}
+.adm .step{background:none;border:0;padding:4px 0;font:400 15px "Roboto",sans-serif;color:#000;cursor:pointer}
+.adm .step:hover{text-decoration:underline}
+.adm .dots{display:flex;gap:7px}
+.adm .dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#c4c4c8;cursor:pointer}
+.adm .dots button.on{background:var(--gold)}
+.adm .acts{display:flex;flex-direction:column;gap:8px;flex-shrink:0;width:280px}
+.adm .acts .btn{font-size:14.5px;padding:9px 12px;text-align:center}
+.adm .acts .secs{color:var(--muted);font-weight:400}
+.filmdlg{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+.filmdlg::backdrop{background:rgba(0,0,0,.82)}
+.filmdlg video{display:block;width:min(92vw,calc(86vh*1.7778));border-radius:10px;background:#000}
+.filmdlg .dlgx{display:block;margin:0 0 8px auto;background:#fff;border:0;border-radius:999px;font:400 14px "Roboto",sans-serif;padding:6px 14px;cursor:pointer}
+@media (max-width:900px){.adm .menu{display:flex}.adm .cap{flex-direction:column;gap:16px}.adm .acts{width:100%}.adm .apage h1,.adm .apage h2{font-size:24px}}
+@media (max-width:760px){.adm{--hdr:69px;padding:10px 12px 4px}.adm .hot{display:none}.adm .strip .wide{display:none}.adm .strip .narrow{display:inline}}
+@media (min-width:1280px){.adm{--vh:calc(100vh / 1.1)}}   /* the page is drawn at 110% there (html zoom) */
