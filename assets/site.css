@@ -256,3 +256,9 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .adm .step:focus:not(:focus-visible){outline:none}
 .adm .dots{gap:9px}
 .adm .dots button{width:11px;height:11px}
+
+/* v4.18: the top mark 20% larger (72 → 86 px; phone 48 → 58); Questions / About on its own page */
+.brand img{width:86px;height:86px}
+.adm{--hdr:107px}
+@media (max-width:760px){.brand img{width:58px;height:58px}.adm{--hdr:79px}}
+.qpage{padding:56px 0 96px}

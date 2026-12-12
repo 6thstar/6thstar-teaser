@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.17"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.18"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -41,10 +41,10 @@ def head(title, desc):
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72"></a>
+  <a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="86" height="86"></a>
   <nav>
     <a class="txt" href="/#install">Inside Shopify</a>
-    <a class="txt" href="/#questions">Questions / About</a>
+    <a class="txt" href="/questions/">Questions / About</a>
   </nav>
 </div></header>
 <main>
@@ -200,21 +200,6 @@ HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction a
 </div></div>
 <dialog class="filmdlg" aria-label="Film"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></dialog>
 
-<div class="story">
-<section class="sec" id="questions"><div class="in qa2">
-  <div class="faq2">
-    <h2>Questions</h2>
-    <p class="sub">Short answers to what retailers ask first.</p>
-    {"".join(QS)}
-  </div>
-  <div class="about" id="about">
-    <h2>About 6thSTAR</h2>
-    <p class="about-text">I've spent nearly fifty years in retail, and the costliest returns I've seen weren't defects. They were surprises. Every shopper buys an expectation first, formed in seconds from a photo, the stars and a price. Then the product arrives, and that expectation meets lived reality. When the two match, the shopper keeps it and trusts the store. When they don't, the box comes back, even when nothing is wrong. I built 6thSTAR to close that gap before the sale. I'm confident it will work because disappointment is always measured against expectation. Get the expectation right, and trust follows.</p>
-    <p class="about-sig">Tracy Rosen, founder</p>
-    <p class="about-date">November, 2026</p>
-  </div>
-</div></section>
-</div>
 <script>
 (() => {{
   const imgs = [...document.querySelectorAll("#screen img")], pages = [...document.querySelectorAll(".apage")],
@@ -244,13 +229,32 @@ HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction a
   dlg.querySelector(".dlgx").addEventListener("click", shut);
   dlg.addEventListener("click", e => {{ if (e.target === dlg) shut(); }});
   dlg.addEventListener("cancel", e => {{ e.preventDefault(); shut(); }});
+  const toQ = () => /^#(questions|about)$/.test(location.hash) && location.replace("/questions/");   // v4.18: Questions / About is its own page
+  toQ();
   const fromHash = () => {{ const k = ids.indexOf(location.hash.slice(1)); if (k >= 0) {{ show(k, false); return true; }} return false; }};
   if (!fromHash()) show(0, false);
   else {{ const top = () => scrollTo(0, 0); top(); addEventListener("load", () => setTimeout(top, 0)); }}   // the admin is the top of the page
-  addEventListener("hashchange", () => {{ if (fromHash()) scrollTo(0, 0); }});
+  addEventListener("hashchange", () => {{ toQ(); if (fromHash()) scrollTo(0, 0); }});
   document.querySelector(".brand")?.addEventListener("click", e => {{ e.preventDefault(); show(0, true); scrollTo({{top: 0, behavior: "smooth"}}); }});   // the mark always returns home (v4.17)
 }})();
 </script>
+""" + FOOT
+
+# ── /questions (v4.18, Tracy 2026-12-12: "its own page accessible via persistent top nav") ──
+QUESTIONS = head("6thSTAR — Questions and About", "Short answers to what Shopify retailers ask first about 6thSTAR, and why it was built.") + f"""
+<section class="sec qpage" id="questions"><div class="in qa2">
+  <div class="faq2">
+    <h2>Questions</h2>
+    <p class="sub">Short answers to what retailers ask first.</p>
+    {"".join(QS)}
+  </div>
+  <div class="about" id="about">
+    <h2>About 6thSTAR</h2>
+    <p class="about-text">I've spent nearly fifty years in retail, and the costliest returns I've seen weren't defects. They were surprises. Every shopper buys an expectation first, formed in seconds from a photo, the stars and a price. Then the product arrives, and that expectation meets lived reality. When the two match, the shopper keeps it and trusts the store. When they don't, the box comes back, even when nothing is wrong. I built 6thSTAR to close that gap before the sale. I'm confident it will work because disappointment is always measured against expectation. Get the expectation right, and trust follows.</p>
+    <p class="about-sig">Tracy Rosen, founder</p>
+    <p class="about-date">November, 2026</p>
+  </div>
+</div></section>
 """ + FOOT
 
 # ── /beta ──
@@ -393,7 +397,7 @@ def framed(html, active=""):
 
 BETA, TERMS, PRIVACY = framed(BETA), framed(TERMS), framed(PRIVACY)   # Tracy 2026-11-27: setup guides off the site for now ("not needed at this point"); guides.json still built for the app
 
-PAGES = {"index.html": HOME, "beta/index.html": BETA,
+PAGES = {"index.html": HOME, "questions/index.html": QUESTIONS, "beta/index.html": BETA,
          "terms/index.html": TERMS, "privacy/index.html": PRIVACY}
 
 SITE_URL = "https://6thstar.us"
@@ -415,7 +419,7 @@ import datetime
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 _today = datetime.date.today().isoformat()
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in ("", "beta/") + (("terms/", "privacy/") if LEGAL else ())) + "</urlset>\n")
+    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in ("", "questions/", "beta/") + (("terms/", "privacy/") if LEGAL else ())) + "</urlset>\n")
 print("wrote robots.txt, sitemap.xml")
 
 # 404 page for the static site
