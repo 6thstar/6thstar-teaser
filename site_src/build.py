@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.16"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.17"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -180,22 +180,24 @@ FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-
 
 HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction add-on for Shopify stores",
             "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
-<div class="adm" id="admin">
-  <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
+<div class="adm" id="admin"><div class="agrid">
+  <div class="cap">
+    <div class="pages">{"".join(_adm_page(i, a) for i, a in enumerate(ADMIN))}<div class="steps"><button class="step" type="button" data-step="-1" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots">{"".join(f'<button type="button" data-go="{i}" aria-label="Screen {i+1}"></button>' for i in range(len(ADMIN)))}</div><button class="step" type="button" data-step="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  </div>
   <div class="screen" id="screen">
     {_adm_imgs()}
     {"".join(_adm_hot(i, a) for i, a in enumerate(ADMIN) if a[0] != "product-page")}
   </div>
   <nav class="menu" aria-label="6thSTAR in the Shopify admin">{"".join(f'<a href="#{k}" data-go="{[a[0] for a in ADMIN].index(k)}">{l}</a>' for k, l in _MENU)}</nav>
-  <div class="cap">
-    <div class="pages">{"".join(_adm_page(i, a) for i, a in enumerate(ADMIN))}<div class="steps"><button class="step" type="button" data-step="-1" aria-label="Back">‹ Back</button><div class="dots">{"".join(f'<button type="button" data-go="{i}" aria-label="Screen {i+1}"></button>' for i in range(len(ADMIN)))}</div><button class="step" type="button" data-step="1" aria-label="Next">Next ›</button></div></div>
+  <div class="side">
+    <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
     <div class="acts">
       {FILM("option-b-v1-3", "The 6thSTAR film", "68 s")}
       {FILM("install-walk-v1-3", "How to install", "1:53")}
       {install()}
     </div>
   </div>
-</div>
+</div></div>
 <dialog class="filmdlg" aria-label="Film"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></dialog>
 
 <div class="story">
@@ -246,6 +248,7 @@ HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction a
   if (!fromHash()) show(0, false);
   else {{ const top = () => scrollTo(0, 0); top(); addEventListener("load", () => setTimeout(top, 0)); }}   // the admin is the top of the page
   addEventListener("hashchange", () => {{ if (fromHash()) scrollTo(0, 0); }});
+  document.querySelector(".brand")?.addEventListener("click", e => {{ e.preventDefault(); show(0, true); scrollTo({{top: 0, behavior: "smooth"}}); }});   // the mark always returns home (v4.17)
 }})();
 </script>
 """ + FOOT

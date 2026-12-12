@@ -237,3 +237,22 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 @media (max-width:900px){.adm .menu{display:flex}.adm .cap{flex-direction:column;gap:16px}.adm .acts{width:100%}.adm .apage h1,.adm .apage h2{font-size:24px}}
 @media (max-width:760px){.adm{--hdr:69px;padding:10px 12px 4px}.adm .hot{display:none}.adm .strip .wide{display:none}.adm .strip .narrow{display:inline}}
 @media (min-width:1280px){.adm{--vh:calc(100vh / 1.1)}}   /* the page is drawn at 110% there (html zoom) */
+
+/* v4.17: the words and Back / Next sit above the screen (Tracy 2026-12-11); the buttons stay at the bottom right, beside the screen */
+.adm .agrid{--w:calc((var(--vh) - var(--hdr) - 196px)*1.7563);width:100%;display:grid;grid-template-columns:minmax(0,var(--w)) 260px;grid-template-areas:"cap ." "screen side" "menu menu";column-gap:24px;justify-content:center}
+.adm .agrid .cap{grid-area:cap;width:auto;min-width:0;padding:6px 2px 14px;display:block}
+.adm .agrid .screen{grid-area:screen;width:auto;min-width:0}
+.adm .agrid .menu{grid-area:menu;width:auto;min-width:0}
+.adm .side{grid-area:side;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.adm .side .strip{margin:0;font-size:14px;line-height:1.45}
+.adm .side .acts{width:auto;margin:0}
+@media (max-width:1100px){.adm .agrid{grid-template-columns:minmax(0,var(--w));grid-template-areas:"cap" "screen" "menu" "side"}.adm .side{margin-top:14px}.adm .side .acts{flex-direction:row;flex-wrap:wrap}}
+@media (max-width:900px){.adm .agrid{--w:100%}}
+/* v4.17: strong arrows in place of Back / Next */
+.adm .steps{gap:16px;margin-top:14px}
+.adm .step{width:48px;height:48px;border-radius:50%;background:#000;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.adm .step:hover{text-decoration:none;background:var(--gold);color:#000}
+.adm .step:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.adm .step:focus:not(:focus-visible){outline:none}
+.adm .dots{gap:9px}
+.adm .dots button{width:11px;height:11px}
