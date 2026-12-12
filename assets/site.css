@@ -7,6 +7,7 @@
   --ink:#000; --ink-2:#222; --muted:#666; --rule:#e8e8e8; --sunk:#f6f6f4;
   --gold:#ff9900; --line-bg:#fff8ec; --line-edge:#d9c39b;
   --max:1200px; --gutter:28px;
+  --box:1400px; --wide:calc(var(--box) + 264px);   /* v4.20: the Shopify screen, and the page = screen + 24 + 240 side column */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
@@ -15,7 +16,7 @@ img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* Tracy browses at 100% and wants the page the size it is at 110% (v3.15) */
-@media (min-width:1280px){html{zoom:1.1}}
+@media (min-width:761px){html{zoom:1.1}}   /* v4.20: from 761 px, so zooming in never trips a 10% jump at 1280 */
 
 /* Header: the mark and the section links, solid white */
 .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--rule)}
@@ -204,10 +205,9 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .words4 .fly.dot::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:#ff9900;margin-right:.5em;vertical-align:.14em}
 
 /* v4.16: the home page is 6thSTAR inside the Shopify admin (real screens; the 6thSTAR menu in the picture is clickable) */
-.adm{--hdr:93px;--vh:100vh;background:#ebebeb;padding:14px var(--gutter) 6px;display:flex;flex-direction:column;align-items:center}
+.adm{background:#ebebeb;padding:14px var(--gutter) 6px;display:flex;flex-direction:column;align-items:center}
 .adm .strip{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .adm .strip .narrow{display:none}
-.adm .screen,.adm .cap,.adm .menu{width:min(100%,calc((var(--vh) - var(--hdr) - 240px)*1.7563));min-width:min(100%,760px)}
 .adm .screen{position:relative;aspect-ratio:1456/829;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);background:#000}
 .adm .screen img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .2s}
 .adm .screen img.on{opacity:1}
@@ -235,19 +235,16 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .filmdlg video{display:block;width:min(92vw,calc(86vh*1.7778));border-radius:10px;background:#000}
 .filmdlg .dlgx{display:block;margin:0 0 8px auto;background:#fff;border:0;border-radius:999px;font:400 14px "Roboto",sans-serif;padding:6px 14px;cursor:pointer}
 @media (max-width:900px){.adm .menu{display:flex}.adm .cap{flex-direction:column;gap:16px}.adm .acts{width:100%}.adm .apage h1,.adm .apage h2{font-size:24px}}
-@media (max-width:760px){.adm{--hdr:69px;padding:10px 12px 4px}.adm .hot{display:none}.adm .strip .wide{display:none}.adm .strip .narrow{display:inline}}
-@media (min-width:1280px){.adm{--vh:calc(100vh / 1.1)}}   /* the page is drawn at 110% there (html zoom) */
+@media (max-width:760px){.adm{padding:10px 12px 4px}.adm .hot{display:none}.adm .strip .wide{display:none}.adm .strip .narrow{display:inline}}
 
 /* v4.17: the words and Back / Next sit above the screen (Tracy 2026-12-11); the buttons stay at the bottom right, beside the screen */
-.adm .agrid{--w:calc((var(--vh) - var(--hdr) - 196px)*1.7563);width:100%;display:grid;grid-template-columns:minmax(0,var(--w)) 260px;grid-template-areas:"cap ." "screen side" "menu menu";column-gap:24px;justify-content:center}
+.adm .agrid{width:100%;display:grid;grid-template-columns:minmax(0,var(--box)) 240px;grid-template-areas:"cap ." "screen side" "menu menu";column-gap:24px;justify-content:center}
 .adm .agrid .cap{grid-area:cap;width:auto;min-width:0;padding:6px 2px 14px;display:block}
 .adm .agrid .screen{grid-area:screen;width:auto;min-width:0}
 .adm .agrid .menu{grid-area:menu;width:auto;min-width:0}
 .adm .side{grid-area:side;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
 .adm .side .strip{margin:0;font-size:14px;line-height:1.45}
 .adm .side .acts{width:auto;margin:0}
-@media (max-width:1100px){.adm .agrid{grid-template-columns:minmax(0,var(--w));grid-template-areas:"cap" "screen" "menu" "side"}.adm .side{margin-top:14px}.adm .side .acts{flex-direction:row;flex-wrap:wrap}}
-@media (max-width:900px){.adm .agrid{--w:100%}}
 /* v4.17: strong arrows in place of Back / Next */
 .adm .steps{gap:16px;margin-top:14px}
 .adm .step{width:48px;height:48px;border-radius:50%;background:#000;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}
@@ -259,9 +256,33 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 
 /* v4.18: the top mark 20% larger (72 → 86 px; phone 48 → 58); Questions / About on its own page */
 .brand img{width:86px;height:86px}
-.adm{--hdr:107px}
-@media (max-width:760px){.brand img{width:58px;height:58px}.adm{--hdr:79px}}
-.qpage{padding:56px 0 96px}
-/* v4.19 (Tracy 2026-12-12: zoom must work as one): the screen is a fixed size like the header, not fitted to the window height, so browser +/- grows and shrinks it too. 1064 px = its size at 1919×1000 in v4.18; narrower windows still shrink it to fit the width. */
-.adm .agrid{--w:1064px}
-@media (max-width:900px){.adm .agrid{--w:100%}}
+@media (max-width:760px){.brand img{width:58px;height:58px}}
+/* v4.20 (Tracy 2026-12-12: "make the shopify box bigger and make the website responsive")
+   The screen is up to 1400 px (was 1064): a fixed size, never worked out from the window height (v4.19: browser +/- must move everything as one).
+   Header, screen, Questions and footer share one pair of edges.
+   Wide: buttons bottom right, beside the screen. Under 1890: buttons top right, beside the words, and the screen takes the full width. Under 900: one column. */
+.top .in{max-width:calc(var(--wide) + 2*var(--gutter))}
+.foot .in,.qpage .in{max-width:var(--wide)}
+.qpage{padding:56px var(--gutter) 96px}
+.about-text{max-width:760px}
+@media (max-width:1890px){
+  :root{--wide:var(--box)}
+  .adm .agrid{max-width:var(--box);grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"cap side" "screen screen" "menu menu"}
+  .adm .side{padding:2px 0 14px;justify-content:flex-end;gap:8px}
+  .adm .side .strip{font-size:13.5px;line-height:1.35}
+}
+@media (max-width:900px){
+  .adm .agrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"cap" "screen" "menu" "side"}
+  .adm .side{padding:0;margin:14px 0 8px}
+  .adm .side .acts{flex-direction:row;flex-wrap:wrap}
+  .adm .side .acts .btn{flex:1 1 200px}
+}
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .adm .agrid .screen{margin:0 -12px;border-radius:0}
+  .foot .in{justify-content:flex-start;gap:12px 20px}
+}
+/* the film window: vw/vh are not scaled by the 110% page, so divide by it or the film runs off a tablet */
+.filmdlg[open]{flex-direction:column}
+.filmdlg .dlgx{position:static;margin:0 0 8px;flex-shrink:0}   /* an older absolute rule had put Close above the window */
+@media (min-width:761px){.filmdlg{width:calc(100vw/1.1);height:calc(100vh/1.1)}.filmdlg video{width:calc(min(92vw,(86vh*1.7778))/1.1)}}
