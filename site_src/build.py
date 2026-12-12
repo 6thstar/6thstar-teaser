@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.21"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.22"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -28,7 +28,7 @@ def head(title, desc):
 <meta property="og:image" content="https://6thstar.us/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Reduce returns and build trust. 6thSTAR, the returns reduction add-on for Shopify stores: the 6thSTAR phrase on a product page">
+<meta property="og:image:alt" content="Reduce returns, protect margins and build trust. 6thSTAR, the returns reduction add-on for Shopify stores: the 6thSTAR phrase on a product page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -134,7 +134,7 @@ FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}
 #    storyboard v1.0 approved: "Yes, build it as v4.16"). Real screens of 6thSTAR in the Shopify admin of 6thstar-install-walk;
 #    the 6thSTAR menu in the picture is clickable. Every page's words are in the HTML (search engines, no script).
 ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, words, alt
-    ("install", 448, "Install", "Reduce returns and build trust.",
+    ("install", 448, "Install", "Reduce returns, protect margins and build trust.",
      "6thSTAR, the returns reduction add-on for Shopify stores. Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.",
      "6thSTAR in the Shopify admin: the seven install steps, all done"),
     ("connectors", 470, "Live connectors", "What comes in",
@@ -153,8 +153,8 @@ ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, word
      "Live results shows your returns, what they cost, and the forecast. You set the what-if.",
      "6thSTAR Live results: returns now, the forecast and the what-if"),
     ("settings", 561, "Settings", "Your store, your settings",
-     "You choose when 6thSTAR speaks, its colour, and what a return costs. Next on the roadmap: more choices in Settings and Live results.",
-     "6thSTAR Settings: when 6thSTAR speaks, its colour and the cost of a return"),
+     "You choose when 6thSTAR speaks, its color, and what a return costs. Next on the roadmap: more choices in Settings and Live results.",
+     "6thSTAR Settings: when 6thSTAR speaks, its color and the cost of a return"),
 ]
 _MENU = [("install", "Install"), ("connectors", "Live connectors"), ("channels", "Live channels"),
          ("products", "Live products"), ("results", "Live results"), ("settings", "Settings")]
@@ -168,7 +168,7 @@ def _adm_imgs():
     out = []
     for i, a in enumerate(ADMIN):
         extra = ' class="on"' if i == 0 else ' loading="lazy"'
-        out.append(f'<img src="/assets/admin-{a[0]}-{"v4-16" if a[0] in ("results", "settings") else "v4-21"}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
+        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-16", settings="v4-22").get(a[0], "v4-21")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
     return "".join(out)
 
 def _adm_page(i, a):
@@ -178,7 +178,7 @@ def _adm_page(i, a):
 FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-film="/assets/{src}.mp4" data-vtt="/assets/{src}.vtt" '
                                  f'aria-label="Play {label}">▶ {label} <span class="secs">{secs}</span></button>')
 
-HOME = head("6thSTAR — Reduce returns and build trust. The returns reduction add-on for Shopify stores",
+HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The returns reduction add-on for Shopify stores",
             "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
 <div class="adm" id="admin"><div class="agrid">
   <div class="cap">
