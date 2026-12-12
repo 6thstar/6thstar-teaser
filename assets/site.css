@@ -262,3 +262,6 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .adm{--hdr:107px}
 @media (max-width:760px){.brand img{width:58px;height:58px}.adm{--hdr:79px}}
 .qpage{padding:56px 0 96px}
+/* v4.19 (Tracy 2026-12-12: zoom must work as one): the screen is a fixed size like the header, not fitted to the window height, so browser +/- grows and shrinks it too. 1064 px = its size at 1919×1000 in v4.18; narrower windows still shrink it to fit the width. */
+.adm .agrid{--w:1064px}
+@media (max-width:900px){.adm .agrid{--w:100%}}
