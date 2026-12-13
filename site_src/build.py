@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.24"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.25"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -168,7 +168,7 @@ def _adm_imgs():
     out = []
     for i, a in enumerate(ADMIN):
         extra = ' class="on"' if i == 0 else ' loading="lazy"'
-        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-24", settings="v4-22").get(a[0], "v4-21")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
+        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-24", settings="v4-22", channels="v4-25").get(a[0], "v4-21")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
     return "".join(out)
 
 def _adm_page(i, a):
