@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.27"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.28"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -149,9 +149,9 @@ ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, word
     ("product-page", 516, "Live products", "What shoppers see",
      "One true phrase, right under your review stars: “Terrific trainer… runs a little narrow across the ball of the foot…”. The + opens the evidence.",
      "The product page as shoppers see it, with the 6thSTAR phrase under the price"),
-    ("results", 538, "Live results", "Returns now, and the forecast",
-     "Live results shows your returns, what they cost, and the forecast. You set the what-if.",
-     "6thSTAR Live results: returns now, the forecast and the what-if"),
+    ("results", 538, "Live results", "With the 6thSTAR, and without",
+     "The same products over the same dates: the return rate with the 6thSTAR against without it. Filter by product type, vendor, collection, tag or one product.",
+     "6thSTAR Live results: the return rate with the 6thSTAR, and without it"),
     ("settings", 561, "Settings", "Your store, your settings",
      "You choose when 6thSTAR speaks, its color, and what a return costs. Next on the roadmap: more choices in Settings and Live results.",
      "6thSTAR Settings: when 6thSTAR speaks, its color and the cost of a return"),
@@ -168,7 +168,7 @@ def _adm_imgs():
     out = []
     for i, a in enumerate(ADMIN):
         extra = ' class="on"' if i == 0 else ' loading="lazy"'
-        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-26", connectors="v4-26", settings="v4-22", channels="v4-25").get(a[0], "v4-21")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
+        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-28", connectors="v4-26", settings="v4-22", channels="v4-25").get(a[0], "v4-21")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
     return "".join(out)
 
 def _adm_page(i, a):
@@ -193,7 +193,7 @@ HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The re
     <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
     <div class="acts">
       {FILM("option-b-v1-3", "The 6thSTAR film", "68 s")}
-      {FILM("install-walk-v2-1", "How to install", "3:32")}
+      {FILM("install-walk-v2-2", "How to install", "3:32")}
       {install()}
     </div>
   </div>
