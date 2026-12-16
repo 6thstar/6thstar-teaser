@@ -7,11 +7,11 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.29"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.30"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
-LEGAL = "1.5"
+LEGAL = "1.6"
 
 def head(title, desc):
     return f"""<!doctype html>
@@ -388,7 +388,11 @@ def legal_page(title, desc, body):
 """ + FOOT
 
 if LEGAL:
-    TERMS = legal_page("6thSTAR terms of service", "The 6thSTAR Terms of Service and Privacy Policy, version " + LEGAL + ".", _legal("terms"))
+    # RULING 431 (Earl 2026-12-15): the way out, on the terms page. In the app it opens Settings → Apps in the store's own admin;
+    # from this public page the same place is admin.shopify.com, which asks which store if the reader has more than one.
+    DISAGREE = ('<p class="lead">Don\'t agree? You can remove 6thSTAR in Shopify: '
+                '<a href="https://admin.shopify.com/settings/apps">Settings → Apps</a>.</p>')
+    TERMS = legal_page("6thSTAR terms of service", "The 6thSTAR Terms of Service and Privacy Policy, version " + LEGAL + ".", _legal("terms") + DISAGREE)
     PRIVACY = legal_page("6thSTAR privacy policy", "The 6thSTAR Privacy Policy, version " + LEGAL + ".", _legal("privacy"))
 
 def framed(html, active=""):
