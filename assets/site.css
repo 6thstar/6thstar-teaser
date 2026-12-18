@@ -302,3 +302,45 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 @media (max-width:700px){.hero h1{font-size:32px}.hero .for{font-size:18px}.heromark{width:150px;height:150px}}
 @media (min-width:900px){.story .row{grid-template-columns:1fr 1.75fr;gap:48px}.story .row.flip{grid-template-columns:1.75fr 1fr}.story .in{max-width:1320px}}
 .story .note{font-size:14px;color:var(--muted)}
+
+/* ── v4.35 (Tracy 2026-12-18): discrete pages in a frame: the left nav column, the page on the whole right side ── */
+html{zoom:1}
+.frame{display:grid;grid-template-columns:260px 1fr;min-height:100vh;background:var(--sunk)}
+.side{background:#fff;border-right:1px solid var(--rule)}
+.sidein{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.side .brand img{width:64px;height:64px;display:block;margin:0 0 4px 8px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a:not(.btn){display:block;padding:8px 12px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:15.5px;font-weight:400}
+.side nav a:not(.btn):hover{background:var(--sunk)}
+.side nav a[aria-current=page]:not(.btn){background:var(--line-bg);color:#000;font-weight:500;box-shadow:inset 3px 0 0 var(--gold)}
+.side .grp{margin:16px 12px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a06200;font-weight:500}
+.side .side-cta{margin-top:20px;text-align:center;white-space:normal;font-size:15px}
+.side .menu{display:none}
+.pane{min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px}
+.card.page{max-width:none;margin:0;overflow:visible;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:40px 44px 28px;
+  min-height:calc(100vh - 150px);display:flex;flex-direction:column}
+.card.page h1{font-size:40px;line-height:1.15;font-weight:400;margin:6px 0 14px}
+.card.page .kick{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#a06200;font-weight:500;margin:0}
+.card.page .sub{font-size:19px;margin:0 0 12px}
+.pgrow{flex:1;display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:44px;align-items:center}
+.pgrow .pic .shot{margin:0}
+.pane .page:not(.card){max-width:none;margin:0;padding:40px 44px}
+.pgrow .acts,.herobody .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.herobody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.herobody h1{font-size:46px}
+.herobody .for{font-size:20px;margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.pane .foot{border:0;padding:4px 4px 0}.pane .foot .in{max-width:none}.pane .foot img{width:40px;height:40px}
+.pane .sec,.pane .page:not(.card){background:#fff;border:1px solid var(--rule);border-radius:14px}
+@media(max-width:1100px){.pgrow{grid-template-columns:minmax(0,1fr);gap:24px}.card.page{min-height:0}}
+@media(max-width:860px){
+  .frame{grid-template-columns:minmax(0,1fr)}
+  .pane,.card.page,.pgrow>*{min-width:0;max-width:100%}
+  .side{position:sticky;top:0;z-index:50;border-right:0;border-bottom:1px solid var(--rule)}
+  .sidein{position:static;height:auto;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .side .brand img{width:44px;height:44px;margin:0}
+  .side .menu{display:block;background:none;border:1px solid var(--rule);border-radius:8px;padding:8px 14px;font:400 15px "Roboto",sans-serif}
+  .side nav{display:none;width:100%}.side.open nav{display:flex}
+  .pane{padding:12px}.card.page{padding:24px 20px 18px}.card.page h1{font-size:30px}.herobody h1{font-size:32px}
+  .pn{flex-direction:column-reverse}.pn .btn{text-align:center}
+}

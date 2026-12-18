@@ -120,3 +120,25 @@ if (form) {
     }
   });
 }
+
+// v4.35: the film player and the phone menu, on every page
+(() => {
+  const dlg = document.querySelector(".filmdlg");
+  if (dlg) {
+    const v = dlg.querySelector("video");
+    document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => {
+      v.replaceChildren(); v.src = b.dataset.film;
+      const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t);
+      dlg.showModal(); v.play();
+    }));
+    const shut = () => { v.pause(); v.removeAttribute("src"); v.load(); dlg.close(); };
+    dlg.querySelector(".dlgx").addEventListener("click", shut);
+    dlg.addEventListener("click", e => { if (e.target === dlg || e.target === dlg.querySelector(".dlgin")) shut(); });
+    dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+  }
+  const m = document.querySelector(".side .menu");
+  if (m) m.addEventListener("click", () => {
+    const open = m.getAttribute("aria-expanded") !== "true";
+    m.setAttribute("aria-expanded", open); document.querySelector(".side").classList.toggle("open", open);
+  });
+})();

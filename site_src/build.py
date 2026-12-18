@@ -7,13 +7,38 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.34"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.35"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
 LEGAL = "1.7"
 
-def head(title, desc):
+# ── v4.35 (Tracy 2026-12-18): "the website needs to be discrete pages. use frames with each of the pages in a vertical left nav
+#    column and the full right side of the screen for the page/card. similar to a shopify layout but in our style"
+NAV = [("", "Home", ""),
+       ("problem/", "The problem", "The story"), ("moment/", "The moment", ""), ("what-it-does/", "What 6thSTAR does", ""),
+       ("live-products/", "Live products", "Inside the app"), ("live-connectors/", "Live connectors", ""), ("live-channels/", "Live channels", ""),
+       ("install/", "Install", ""), ("settings/", "Settings", ""), ("live-results/", "Live results", ""),
+       ("price/", "Price", "More"), ("questions/", "Questions / About", "")]
+
+def side(active):
+    items = []
+    for href, label, group in NAV:
+        if group:
+            items.append(f'<p class="grp">{group}</p>')
+        cur = ' aria-current="page"' if href == active else ""
+        items.append(f'<a href="/{href}"{cur}>{label}</a>')
+    return (f'<div class="frame"><aside class="side"><div class="sidein">'
+            f'<a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="64" height="64"></a>'
+            f'<button class="menu" type="button" aria-expanded="false" aria-controls="sidenav">☰ Menu</button>'
+            f'<nav id="sidenav">{"".join(items)}<a class="btn side-cta" href="/beta/"{" aria-current=page" if active == "beta/" else ""}>Request more information</a></nav>'
+            f'</div></aside>')
+
+DIALOGS = """<dialog class="filmdlg" aria-label="Film"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></div></dialog>
+<dialog class="picdlg" aria-label="Picture"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""><div class="bigdraw" hidden></div></div></dialog>"""
+
+def head(title, desc, active=""):
+    SIDE = side(active)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -40,24 +65,18 @@ def head(title, desc):
 <meta name="google-site-verification" content="D9GquQ11rFGQktpg3dtqlGPHX8FBlA_T-DEaAJaiIs8">
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="86" height="86"></a>
-  <nav>
-    <a class="txt" href="/#shoppers">How it works</a>
-    <a class="txt" href="/#install">Install</a>
-    <a class="txt" href="/questions/">Questions / About</a>
-  </nav>
-</div></header>
-<main>
+{SIDE}
+<main class="pane">
 """
 
-FOOT = f"""</main>
-<footer class="foot"><div class="in">
+FOOT = f"""<footer class="foot"><div class="in">
   <img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="72" height="72">
   <nav>{'<a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> ' if LEGAL else ''}<a href="mailto:{CONTACT}">{CONTACT}</a></nav>
   <span class="copy">&copy; 2026 Rosen Group, LLC</span>
   <span class="ver">Version {VERSION[1:]}</span>
 </div></footer>
+</main></div>
+{DIALOGS}
 <script src="/assets/site.js?v={VERSION[1:]}"></script>
 </body>
 </html>
@@ -142,82 +161,94 @@ HOWTO = FILM("app-store-film-v3-3", "How to install", "2:59")
 def shot(src, alt, w=1456, h=829):
     return f'<figure class="shot card"><img src="/assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
-def sec(id_, kicker, h, body, pic, flip=False, acts=""):
-    return (f'<section class="sec story" id="{id_}"><div class="in"><div class="row{" flip" if flip else ""}">'
-            f'<div class="txt"><p class="kick">{kicker}</p><h2>{h}</h2>{body}{f"<div class=acts>{acts}</div>" if acts else ""}</div>'
-            f'<div class="pic">{pic}</div></div></div></section>')
-
 P = lambda t: f'<p class="sub">{t}</p>'
+pg = lambda path, kicker, h, body, pic, acts="": (path, kicker, h, body, pic, acts)
 
-STORY = [
-    sec("surprise", "The problem", "Most returns start with a surprise.",
+STORY = [  # (path, kicker, h, body, pic, acts)
+    pg("problem/", "The problem", "Most returns start with a surprise.",
         P("The shoe runs narrow. The fabric feels thinner. The color isn't what the photo showed. The shopper only finds out after delivery, and sends it back."),
         f'<div class="words4 reveal" aria-label="Fit. Feel. Color. Quality.">{FLY(["Fit.", "Feel.", "Color.", "Quality."])}</div>'),
-    sec("moment", "The moment", "Every shopper decides in seconds.",
+    pg("moment/", "The moment", "Every shopper decides in seconds.",
         P("The photo. The stars. The price. One moment shapes what they expect, and nothing on the page says what past buyers found out."),
-        shot("story-moment-v4-33.jpg", "A product page: the photo, the review stars and the price"), flip=True),
-    sec("shoppers", "What 6thSTAR does", "6thSTAR sets the right expectation before your customer buys.",
+        shot("story-moment-v4-33.jpg", "A product page: the photo, the review stars and the price")),
+    pg("what-it-does/", "What 6thSTAR does", "6thSTAR sets the right expectation before your customer buys.",
         P("The 6thSTAR sits beside your review stars. Point at it and its phrase opens: “Lovely boot… the footbed is a little firm underfoot…”. Move away and it closes.")
         + P("One true phrase: it confirms the shopper's choice, then adds the one thing worth knowing."),
         shot("admin-product-page-v4-32.jpg", "A product page with the 6thSTAR beside the review stars and its phrase open")),
-    sec("products", "How it knows · Live products", "It reveals what shoppers would only learn after delivery.",
+    pg("live-products/", "How it knows · Live products", "It reveals what shoppers would only learn after delivery.",
         P("6thSTAR reads your returns, reviews, product copy and photos. For this boot, five returns named the footbed as firm underfoot, so that is what its phrase says.")
         + P("You read every 6thSTAR phrase before you turn 6thSTAR on."),
-        shot("admin-products-v4-32.jpg", "6thSTAR Live products in the Shopify admin: what 6thSTAR found for the boot, and its phrase"), flip=True),
-    sec("connectors", "What it reads · Live connectors", "Checked against your returns, reviews and over 100 signals.",
+        shot("admin-products-v4-32.jpg", "6thSTAR Live products in the Shopify admin: what 6thSTAR found for the boot, and its phrase")),
+    pg("live-connectors/", "What it reads · Live connectors", "Checked against your returns, reviews and over 100 signals.",
         P("Shopify brings in your products, orders and returns. Your review app adds what buyers said. 6thSTAR only reads them. It never writes to them."),
         shot("admin-connectors-v4-32.jpg", "6thSTAR Live connectors: Shopify and Judge.me connected")),
-    sec("channels", "Where it goes · Live channels", "Shared with every channel you choose.",
+    pg("live-channels/", "Where it goes · Live channels", "Shared with every channel you choose.",
         P("Your product pages first. Then AI shoppers, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and more, each only when you say so. You preview first."),
-        shot("admin-channels-v4-32.jpg", "6thSTAR Live channels: product pages on, and the other channels you can activate"), flip=True),
-    sec("install", "Setup · Install", "Five steps, inside your Shopify admin.",
+        shot("admin-channels-v4-32.jpg", "6thSTAR Live channels: product pages on, and the other channels you can activate")),
+    pg("install/", "Setup · Install", "Five steps, inside your Shopify admin.",
         P("Approve the plan on Shopify's own screen. Connect your store, choose your channels, confirm your creative brief, read the phrases, then turn on the 6thSTAR."),
         shot("admin-install-v4-32.jpg", "6thSTAR Install in the Shopify admin: five of five steps, all live"), acts=HOWTO),
-    sec("settings", "You stay in control · Settings", "Your store, your rules.",
+    pg("settings/", "You stay in control · Settings", "Your store, your rules.",
         P("Choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR. Hide 6thSTAR on any product, at any time."),
-        shot("admin-settings-v4-32.jpg", "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR"), flip=True),
-    sec("results", "The result · Live results", "Fewer surprises. Less disappointment. Fewer returns. More trust.",
+        shot("admin-settings-v4-32.jpg", "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR")),
+    pg("live-results/", "The result · Live results", "Fewer surprises. Less disappointment. Fewer returns. More trust.",
         P("Live results compares your return rate since 6thSTAR went live with the same dates last year, for the same products. Look at the whole store, a product type, or one product.")
         + '<p class="body note">Example figures, on the real Live results card.</p>',   # v4.34: Tracy 2026-12-18 "show simulated results with multiple gauges"
         shot("results-example-v4-34.jpg", "6thSTAR Live results, example figures: return rate now against the same dates last year for boots, shoes, denim and one boot", 1612, 1176)),
 ]
 
+
+LABEL = {href: label for href, label, g in NAV}
+ORDER = [href for href, label, g in NAV]
+
+def pn(path):
+    """Back and Next at the foot of each page, in the nav's order (Next filled: Tracy)."""
+    i = ORDER.index(path)
+    back = f'<a class="btn ghost" href="/{ORDER[i-1]}">← {LABEL[ORDER[i-1]]}</a>' if i > 0 else "<span></span>"
+    nxt = (f'<a class="btn" href="/{ORDER[i+1]}">Next: {LABEL[ORDER[i+1]]} →</a>' if i + 1 < len(ORDER)
+           else '<a class="btn" href="/beta/">Request more information →</a>')
+    return f'<nav class="pn" aria-label="Pages">{back}{nxt}</nav>'
+
+def story_page(path, kicker, h, body, pic, acts):
+    return head(f"6thSTAR — {LABEL[path]}", _re0.sub(r"<[^>]+>", "", h), path) + f"""
+<section class="card page"><div class="pgrow">
+  <div class="txt"><p class="kick">{kicker}</p><h1>{h}</h1>{body}{f'<div class="acts">{acts}</div>' if acts else ""}</div>
+  <div class="pic">{pic}</div>
+</div>{pn(path)}</section>
+""" + FOOT
+
+import re as _re0
+STORY_PAGES = {path + "index.html": story_page(*spec) for spec in STORY for path in [spec[0]]}
+
 HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The returns reduction add-on for Shopify stores",
-            "6thSTAR adds one true phrase beside your review stars, so shoppers know what to expect when they buy.") + f"""
-<section class="sec hero" id="top"><div class="in">
+            "6thSTAR adds one true phrase beside your review stars, so shoppers know what to expect when they buy.", "") + f"""
+<section class="card page hero"><div class="herobody">
   <img class="heromark" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="220" height="220">
   <h1>Reduce returns, protect margins and build trust.</h1>
   <p class="for">6thSTAR, the returns reduction add-on for Shopify stores</p>
   <div class="acts">{WATCH}{install()}</div>
-</div></section>
-{"".join(STORY)}
-<section class="sec price" id="price"><div class="in">
-  <img class="heromark sm" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="120" height="120">
-  <h2>30¢ per live product a month. $45 minimum.</h2>
-  <p class="sub">No contract: cancel anytime. You approve the plan on Shopify's own screen.</p>
-  <div class="acts">{install()}{WATCH}</div>
-</div></section>
-<dialog class="filmdlg" aria-label="Film"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></div></dialog>
-<dialog class="picdlg" aria-label="Picture"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""><div class="bigdraw" hidden></div></div></dialog>
+</div>{pn("")}</section>
 <script>
-(() => {{
-  const dlg = document.querySelector(".filmdlg"), v = dlg.querySelector("video");
-  document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => {{
-    v.replaceChildren(); v.src = b.dataset.film;
-    const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t);   // captions are in the picture; the track stays off
-    dlg.showModal(); v.play();
-  }}));
-  const shut = () => {{ v.pause(); v.removeAttribute("src"); v.load(); dlg.close(); }};
-  dlg.querySelector(".dlgx").addEventListener("click", shut);
-  dlg.addEventListener("click", e => {{ if (e.target === dlg || e.target === dlg.querySelector(".dlgin")) shut(); }});
-  dlg.addEventListener("cancel", e => {{ e.preventDefault(); shut(); }});
-  if (/^#(questions|about)$/.test(location.hash)) location.replace("/questions/");   // v4.18: Questions / About is its own page
+(() => {{   // v4.35: the one-page addresses go to their own pages
+  const go = {{"#surprise":"/problem/","#moment":"/moment/","#shoppers":"/what-it-does/","#products":"/live-products/","#connectors":"/live-connectors/",
+    "#channels":"/live-channels/","#install":"/install/","#settings":"/settings/","#results":"/live-results/","#price":"/price/","#questions":"/questions/","#about":"/questions/"}}[location.hash];
+  if (go) location.replace(go);
 }})();
 </script>
 """ + FOOT
 
+PRICE = head("6thSTAR — Price", "30¢ per live product a month. $45 minimum. No contract.", "price/") + f"""
+<section class="card page hero"><div class="herobody">
+  <img class="heromark sm" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="120" height="120">
+  <p class="kick">Price</p>
+  <h1>30¢ per live product a month. $45 minimum.</h1>
+  <p class="for">No contract: cancel anytime. You approve the plan on Shopify's own screen.</p>
+  <div class="acts">{install()}{WATCH}</div>
+</div>{pn("price/")}</section>
+""" + FOOT
+
 # ── /questions (v4.18, Tracy 2026-12-12: "its own page accessible via persistent top nav") ──
-QUESTIONS = head("6thSTAR — Questions and About", "Short answers to what Shopify retailers ask first about 6thSTAR, and why it was built.") + f"""
+QUESTIONS = head("6thSTAR — Questions and About", "Short answers to what Shopify retailers ask first about 6thSTAR, and why it was built.", "questions/") + f"""
 <section class="sec qpage" id="questions"><div class="in qa2">
   <div class="faq2">
     <h2>Questions</h2>
@@ -234,7 +265,7 @@ QUESTIONS = head("6thSTAR — Questions and About", "Short answers to what Shopi
 """ + FOOT
 
 # ── /beta ──
-BETA = head("6thSTAR — Request more information", "Request more information about 6thSTAR for your Shopify store.") + f"""
+BETA = head("6thSTAR — Request more information", "Request more information about 6thSTAR for your Shopify store.", "beta/") + f"""
 <div class="page">
   <h1>Request more information.</h1>
   <p class="lead">6thSTAR is in beta. Tell us about your store, and we'll write to you.</p>
@@ -377,7 +408,7 @@ def framed(html, active=""):
 
 BETA, TERMS, PRIVACY = framed(BETA), framed(TERMS), framed(PRIVACY)   # Tracy 2026-11-27: setup guides off the site for now ("not needed at this point"); guides.json still built for the app
 
-PAGES = {"index.html": HOME, "questions/index.html": QUESTIONS, "beta/index.html": BETA,
+PAGES = {"index.html": HOME, **STORY_PAGES, "price/index.html": PRICE, "questions/index.html": QUESTIONS, "beta/index.html": BETA,
          "terms/index.html": TERMS, "privacy/index.html": PRIVACY}
 
 SITE_URL = "https://6thstar.us"
@@ -399,7 +430,7 @@ import datetime
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 _today = datetime.date.today().isoformat()
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in ("", "questions/", "beta/") + (("terms/", "privacy/") if LEGAL else ())) + "</urlset>\n")
+    f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{_today}</lastmod></url>\n" for u in tuple(h for h, l, g in NAV) + ("beta/",) + (("terms/", "privacy/") if LEGAL else ())) + "</urlset>\n")
 print("wrote robots.txt, sitemap.xml")
 
 # 404 page for the static site
