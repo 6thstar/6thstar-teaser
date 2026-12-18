@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.33"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.34"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -139,8 +139,8 @@ FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-
 WATCH = FILM("whole-story-v4-18", "Watch the 6thSTAR film", "53 s")
 HOWTO = FILM("app-store-film-v3-3", "How to install", "2:59")
 
-def shot(src, alt):
-    return f'<figure class="shot card"><img src="/assets/{src}" alt="{alt}" width="1456" height="829" loading="lazy"></figure>'
+def shot(src, alt, w=1456, h=829):
+    return f'<figure class="shot card"><img src="/assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
 
 def sec(id_, kicker, h, body, pic, flip=False, acts=""):
     return (f'<section class="sec story" id="{id_}"><div class="in"><div class="row{" flip" if flip else ""}">'
@@ -177,8 +177,9 @@ STORY = [
         P("Choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR. Hide 6thSTAR on any product, at any time."),
         shot("admin-settings-v4-32.jpg", "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR"), flip=True),
     sec("results", "The result · Live results", "Fewer surprises. Less disappointment. Fewer returns. More trust.",
-        P("Live results compares your return rate since 6thSTAR went live with the same dates last year, for the same products."),
-        shot("admin-results-v4-32.jpg", "6thSTAR Live results: the return rate against the same dates last year")),
+        P("Live results compares your return rate since 6thSTAR went live with the same dates last year, for the same products. Look at the whole store, a product type, or one product.")
+        + '<p class="body note">Example figures, on the real Live results card.</p>',   # v4.34: Tracy 2026-12-18 "show simulated results with multiple gauges"
+        shot("results-example-v4-34.jpg", "6thSTAR Live results, example figures: return rate now against the same dates last year for boots, shoes, denim and one boot", 1612, 1176)),
 ]
 
 HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The returns reduction add-on for Shopify stores",

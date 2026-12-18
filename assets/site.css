@@ -301,3 +301,4 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .price .in{display:flex;flex-direction:column;align-items:center}
 @media (max-width:700px){.hero h1{font-size:32px}.hero .for{font-size:18px}.heromark{width:150px;height:150px}}
 @media (min-width:900px){.story .row{grid-template-columns:1fr 1.75fr;gap:48px}.story .row.flip{grid-template-columns:1.75fr 1fr}.story .in{max-width:1320px}}
+.story .note{font-size:14px;color:var(--muted)}
