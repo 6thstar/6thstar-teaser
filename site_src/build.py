@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.31"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.32"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -134,27 +134,27 @@ FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}
 #    storyboard v1.0 approved: "Yes, build it as v4.16"). Real screens of 6thSTAR in the Shopify admin of 6thstar-install-walk;
 #    the 6thSTAR menu in the picture is clickable. Every page's words are in the HTML (search engines, no script).
 ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, words, alt
-    ("install", 448, "Install", "Reduce returns, protect margins and build trust.",
+    ("install", 593, "Install", "Reduce returns, protect margins and build trust.",
      "6thSTAR, the returns reduction add-on for Shopify stores. Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.",
-     "6thSTAR in the Shopify admin: the seven install steps, all done"),
-    ("connectors", 470, "Live connectors", "What comes in",
+     "6thSTAR in the Shopify admin: the five setup steps, all live"),
+    ("connectors", 623, "Live connectors", "What comes in",
      "Shopify brings in your catalog, orders and returns. Review, returns and survey apps sharpen what 6thSTAR finds. 6thSTAR only reads them; it never writes to them.",
      "6thSTAR Connectors: Shopify connected, with review, returns and survey apps"),
-    ("channels", 493, "Live channels", "One message, every channel you choose",
-     "The 6thSTAR phrase goes on your product pages first. AI shoppers, Google & YouTube, Facebook & Instagram Shop, TikTok Shop and Gorgias follow when you choose, and you preview first.",
+    ("channels", 653, "Live channels", "One message, every channel you choose",
+     "The 6thSTAR phrase goes on your product pages first. AI shoppers, Google & YouTube, Facebook & Instagram Shop, TikTok Shop, Instagram and Gorgias follow when you choose, and you preview first.",
      "6thSTAR Channels: product pages on, and every other channel you can activate"),
-    ("products", 516, "Live products", "One true phrase, product by product",
+    ("products", 683, "Live products", "One true phrase, product by product",
      "6thSTAR reads your returns, reviews, product copy and photos, and reveals what shoppers would only learn after delivery. You can read every 6thSTAR phrase before you turn 6thSTAR on.",
-     "6thSTAR Live products: what 6thSTAR found for a trainer, and its 6thSTAR phrase"),
-    ("product-page", 516, "Live products", "What shoppers see",
-     "One true phrase, right under your review stars: “Terrific trainer… runs a little narrow across the ball of the foot…”. The + opens the evidence.",
-     "The product page as shoppers see it, with the 6thSTAR phrase under the price"),
-    ("results", 538, "Live results", "With the 6thSTAR, and without",
-     "The same products over the same dates: the return rate with the 6thSTAR against without it. Filter by product type, vendor, collection, tag or one product.",
+     "6thSTAR Live products: what 6thSTAR found for an ankle boot, and its 6thSTAR phrase"),
+    ("product-page", 683, "Live products", "What shoppers see",
+     "The 6thSTAR sits beside your review stars. Point at it and its phrase opens: “Lovely boot… the footbed is a little firm underfoot…”. Move away and it closes.",
+     "The product page as shoppers see it, with the 6thSTAR beside the review stars and its phrase open"),
+    ("results", 712, "Live results", "With the 6thSTAR, and without",
+     "Your return rate since 6thSTAR went live, against the same dates last year, for the same products. Add a filter to look closer.",
      "6thSTAR Live results: the return rate with the 6thSTAR, and without it"),
-    ("settings", 561, "Settings", "Your store, your settings",
-     "You choose when 6thSTAR speaks, its color, and what a return costs. Next on the roadmap: more choices in Settings and Live results.",
-     "6thSTAR Settings: when 6thSTAR speaks, its color and the cost of a return"),
+    ("settings", 743, "Settings", "Your store, your settings",
+     "You choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR.",
+     "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR"),
 ]
 _MENU = [("install", "Install"), ("connectors", "Live connectors"), ("channels", "Live channels"),
          ("products", "Live products"), ("results", "Live results"), ("settings", "Settings")]
@@ -168,7 +168,7 @@ def _adm_imgs():
     out = []
     for i, a in enumerate(ADMIN):
         extra = ' class="on"' if i == 0 else ' loading="lazy"'
-        out.append(f'<img src="/assets/admin-{a[0]}-{dict(results="v4-28", **{"product-page": "v4-21"}).get(a[0], "v4-29")}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
+        out.append(f'<img src="/assets/admin-{a[0]}-{"v4-32"}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
     return "".join(out)
 
 def _adm_page(i, a):
@@ -192,8 +192,8 @@ HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The re
   <div class="side">
     <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
     <div class="acts">
-      {FILM("option-b-v1-3", "The 6thSTAR film", "68 s")}
-      {FILM("install-walk-v2-2", "How to install", "3:32")}
+      {FILM("whole-story-v4-18", "The 6thSTAR film", "53 s")}
+      {FILM("app-store-film-v3-3", "How to install", "2:59")}
       {install()}
     </div>
   </div>
