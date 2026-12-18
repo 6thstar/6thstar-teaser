@@ -286,3 +286,18 @@ form.beta .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hi
 .filmdlg[open]{flex-direction:column}
 .filmdlg .dlgx{position:static;margin:0 0 8px;flex-shrink:0}   /* an older absolute rule had put Close above the window */
 @media (min-width:761px){.filmdlg{width:calc(100vw/1.1);height:calc(100vh/1.1)}.filmdlg video{width:calc(min(92vw,(86vh*1.7778))/1.1)}}
+
+/* v4.33: the home page tells the 6thSTAR story in the 53 s film's order, one idea per section, on the real screens */
+.hero{text-align:center;padding:64px var(--gutter) 84px}
+.hero .in{display:flex;flex-direction:column;align-items:center}
+.heromark{width:220px;height:220px;margin-bottom:26px}   /* the mark carries its own halo, as in the film */
+.heromark.sm{width:120px;height:120px;margin-bottom:20px}
+.hero h1{font-size:46px;font-weight:300}
+.hero .for{font-size:22px;color:var(--ink-2)}
+.hero .acts,.price .acts{justify-content:center}
+.story .kick{font:500 14px "Roboto",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c77400;margin-bottom:10px}
+.story .words4{border:1px solid var(--rule);border-radius:12px;background:#fff}
+.price{text-align:center;background:var(--sunk)}
+.price .in{display:flex;flex-direction:column;align-items:center}
+@media (max-width:700px){.hero h1{font-size:32px}.hero .for{font-size:18px}.heromark{width:150px;height:150px}}
+@media (min-width:900px){.story .row{grid-template-columns:1fr 1.75fr;gap:48px}.story .row.flip{grid-template-columns:1.75fr 1fr}.story .in{max-width:1320px}}

@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.32"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.33"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -43,7 +43,8 @@ def head(title, desc):
 <header class="top"><div class="in">
   <a class="brand" href="/" aria-label="6thSTAR home"><img src="/assets/6thstar-mark.png" alt="6thSTAR™" width="86" height="86"></a>
   <nav>
-    <a class="txt" href="/#install">Inside Shopify</a>
+    <a class="txt" href="/#shoppers">How it works</a>
+    <a class="txt" href="/#install">Install</a>
     <a class="txt" href="/questions/">Questions / About</a>
   </nav>
 </div></header>
@@ -130,115 +131,86 @@ QS = [
 
 FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}</span>' for i, w in enumerate(words))
 
-# ── home: v4.16 (Tracy 2026-12-11: "the actual website is supposed to capture the Shopify admin panel so it looks like you are in Shopify";
-#    storyboard v1.0 approved: "Yes, build it as v4.16"). Real screens of 6thSTAR in the Shopify admin of 6thstar-install-walk;
-#    the 6thSTAR menu in the picture is clickable. Every page's words are in the HTML (search engines, no script).
-ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, words, alt
-    ("start", 0, "6thSTAR", "Reduce returns, protect margins and build trust.",   # v4.32: Tracy 2026-12-18 "the first page should be the same as the short video first page"
-     "6thSTAR, the returns reduction add-on for Shopify stores.",
-     "6thSTAR, the returns reduction add-on for Shopify stores"),
-    ("install", 593, "Install", "Five steps, then live",
-     "Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase beside your review stars, so shoppers know what to expect when they buy. Connect your store, choose your channels, read your creative brief and turn on the 6thSTAR.",
-     "6thSTAR in the Shopify admin: the five setup steps, all live"),
-    ("connectors", 623, "Live connectors", "What comes in",
-     "Shopify brings in your catalog, orders and returns. Review, returns and survey apps sharpen what 6thSTAR finds. 6thSTAR only reads them; it never writes to them.",
-     "6thSTAR Connectors: Shopify connected, with review, returns and survey apps"),
-    ("channels", 653, "Live channels", "One message, every channel you choose",
-     "The 6thSTAR phrase goes on your product pages first. AI shoppers, Google & YouTube, Facebook & Instagram Shop, TikTok Shop, Instagram and Gorgias follow when you choose, and you preview first.",
-     "6thSTAR Channels: product pages on, and every other channel you can activate"),
-    ("products", 683, "Live products", "One true phrase, product by product",
-     "6thSTAR reads your returns, reviews, product copy and photos, and reveals what shoppers would only learn after delivery. You can read every 6thSTAR phrase before you turn 6thSTAR on.",
-     "6thSTAR Live products: what 6thSTAR found for an ankle boot, and its 6thSTAR phrase"),
-    ("product-page", 683, "Live products", "What shoppers see",
-     "The 6thSTAR sits beside your review stars. Point at it and its phrase opens: “Lovely boot… the footbed is a little firm underfoot…”. Move away and it closes.",
-     "The product page as shoppers see it, with the 6thSTAR beside the review stars and its phrase open"),
-    ("results", 712, "Live results", "With the 6thSTAR, and without",
-     "Your return rate since 6thSTAR went live, against the same dates last year, for the same products. Add a filter to look closer.",
-     "6thSTAR Live results: the return rate with the 6thSTAR, and without it"),
-    ("settings", 743, "Settings", "Your store, your settings",
-     "You choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR.",
-     "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR"),
-]
-_MENU = [("install", "Install"), ("connectors", "Live connectors"), ("channels", "Live channels"),
-         ("products", "Live products"), ("results", "Live results"), ("settings", "Settings")]
-
-def _adm_hot(i, a):
-    y = a[1]
-    return (f'<a class="hot" href="#{a[0]}" data-go="{i}" aria-label="{a[2]}" '
-            f'style="left:{10/14.56:.3f}%;top:{(y-11)/8.29:.3f}%;width:{146/14.56:.3f}%;height:{22/8.29:.3f}%"></a>')
-
-def _adm_imgs():
-    out = []
-    for i, a in enumerate(ADMIN):
-        extra = ' class="on"' if i == 0 else ' loading="lazy"'
-        out.append(f'<img src="/assets/admin-{a[0]}-{"v4-32"}.jpg" alt="{a[5]}" width="1456" height="829" data-i="{i}"{extra}>')
-    return "".join(out)
-
-def _adm_page(i, a):
-    return (f'<section class="apage{" on" if i == 0 else ""}" id="{a[0]}" data-i="{i}">'
-            f'<{"h1" if i == 0 else "h2"}>{a[3]}</{"h1" if i == 0 else "h2"}><p>{a[4]}</p></section>')
-
+# ── home: v4.33 (Tracy 2026-12-18: "combine the elements of the short video and the actual shopify app/install to tell the 6thstar story
+#    to someone who has no idea what 6thstar is"; storyboard CLAUDE_Site_v4_33_Storyboard_v1_0 approved: "Yes, build it").
+#    One scrolling page in the 53 s film's order; each idea shown on the real 6thSTAR screen in the Shopify admin (walk-40, release 40.28).
 FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-film="/assets/{src}.mp4" data-vtt="/assets/{src}.vtt" '
                                  f'aria-label="Play {label}">▶ {label} <span class="secs">{secs}</span></button>')
+WATCH = FILM("whole-story-v4-18", "Watch the 6thSTAR film", "53 s")
+HOWTO = FILM("app-store-film-v3-3", "How to install", "2:59")
+
+def shot(src, alt):
+    return f'<figure class="shot card"><img src="/assets/{src}" alt="{alt}" width="1456" height="829" loading="lazy"></figure>'
+
+def sec(id_, kicker, h, body, pic, flip=False, acts=""):
+    return (f'<section class="sec story" id="{id_}"><div class="in"><div class="row{" flip" if flip else ""}">'
+            f'<div class="txt"><p class="kick">{kicker}</p><h2>{h}</h2>{body}{f"<div class=acts>{acts}</div>" if acts else ""}</div>'
+            f'<div class="pic">{pic}</div></div></div></section>')
+
+P = lambda t: f'<p class="sub">{t}</p>'
+
+STORY = [
+    sec("surprise", "The problem", "Most returns start with a surprise.",
+        P("The shoe runs narrow. The fabric feels thinner. The color isn't what the photo showed. The shopper only finds out after delivery, and sends it back."),
+        f'<div class="words4 reveal" aria-label="Fit. Feel. Color. Quality.">{FLY(["Fit.", "Feel.", "Color.", "Quality."])}</div>'),
+    sec("moment", "The moment", "Every shopper decides in seconds.",
+        P("The photo. The stars. The price. One moment shapes what they expect, and nothing on the page says what past buyers found out."),
+        shot("story-moment-v4-33.jpg", "A product page: the photo, the review stars and the price"), flip=True),
+    sec("shoppers", "What 6thSTAR does", "6thSTAR sets the right expectation before your customer buys.",
+        P("The 6thSTAR sits beside your review stars. Point at it and its phrase opens: “Lovely boot… the footbed is a little firm underfoot…”. Move away and it closes.")
+        + P("One true phrase: it confirms the shopper's choice, then adds the one thing worth knowing."),
+        shot("admin-product-page-v4-32.jpg", "A product page with the 6thSTAR beside the review stars and its phrase open")),
+    sec("products", "How it knows · Live products", "It reveals what shoppers would only learn after delivery.",
+        P("6thSTAR reads your returns, reviews, product copy and photos. For this boot, five returns named the footbed as firm underfoot, so that is what its phrase says.")
+        + P("You read every 6thSTAR phrase before you turn 6thSTAR on."),
+        shot("admin-products-v4-32.jpg", "6thSTAR Live products in the Shopify admin: what 6thSTAR found for the boot, and its phrase"), flip=True),
+    sec("connectors", "What it reads · Live connectors", "Checked against your returns, reviews and over 100 signals.",
+        P("Shopify brings in your products, orders and returns. Your review app adds what buyers said. 6thSTAR only reads them. It never writes to them."),
+        shot("admin-connectors-v4-32.jpg", "6thSTAR Live connectors: Shopify and Judge.me connected")),
+    sec("channels", "Where it goes · Live channels", "Shared with every channel you choose.",
+        P("Your product pages first. Then AI shoppers, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and more, each only when you say so. You preview first."),
+        shot("admin-channels-v4-32.jpg", "6thSTAR Live channels: product pages on, and the other channels you can activate"), flip=True),
+    sec("install", "Setup · Install", "Five steps, inside your Shopify admin.",
+        P("Approve the plan on Shopify's own screen. Connect your store, choose your channels, confirm your creative brief, read the phrases, then turn on the 6thSTAR."),
+        shot("admin-install-v4-32.jpg", "6thSTAR Install in the Shopify admin: five of five steps, all live"), acts=HOWTO),
+    sec("settings", "You stay in control · Settings", "Your store, your rules.",
+        P("Choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR. Hide 6thSTAR on any product, at any time."),
+        shot("admin-settings-v4-32.jpg", "6thSTAR Settings: when 6thSTAR speaks, automate push and which products carry 6thSTAR"), flip=True),
+    sec("results", "The result · Live results", "Fewer surprises. Less disappointment. Fewer returns. More trust.",
+        P("Live results compares your return rate since 6thSTAR went live with the same dates last year, for the same products."),
+        shot("admin-results-v4-32.jpg", "6thSTAR Live results: the return rate against the same dates last year")),
+]
 
 HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The returns reduction add-on for Shopify stores",
-            "6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.") + f"""
-<div class="adm" id="admin"><div class="agrid">
-  <div class="cap">
-    <div class="pages">{"".join(_adm_page(i, a) for i, a in enumerate(ADMIN))}<div class="steps"><button class="step" type="button" data-step="-1" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots">{"".join(f'<button type="button" data-go="{i}" aria-label="Screen {i+1}"></button>' for i in range(len(ADMIN)))}</div><button class="step" type="button" data-step="1" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  </div>
-  <div class="screen" id="screen">
-    {_adm_imgs()}
-    {"".join(_adm_hot(i, a) for i, a in enumerate(ADMIN) if a[0] not in ("product-page", "start"))}
-  </div>
-  <nav class="menu" aria-label="6thSTAR in the Shopify admin">{"".join(f'<a href="#{k}" data-go="{[a[0] for a in ADMIN].index(k)}">{l}</a>' for k, l in _MENU)}</nav>
-  <div class="side">
-    <p class="strip">Real screens from a Shopify store running 6thSTAR. <span class="wide">Click the 6thSTAR menu on the left of the screen.</span><span class="narrow">Tap a page under the screen.</span></p>
-    <div class="acts">
-      {FILM("whole-story-v4-18", "The 6thSTAR film", "53 s")}
-      {FILM("app-store-film-v3-3", "How to install", "2:59")}
-      {install()}
-    </div>
-  </div>
-</div></div>
-<dialog class="filmdlg" aria-label="Film"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></dialog>
-
+            "6thSTAR adds one true phrase beside your review stars, so shoppers know what to expect when they buy.") + f"""
+<section class="sec hero" id="top"><div class="in">
+  <img class="heromark" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="220" height="220">
+  <h1>Reduce returns, protect margins and build trust.</h1>
+  <p class="for">6thSTAR, the returns reduction add-on for Shopify stores</p>
+  <div class="acts">{WATCH}{install()}</div>
+</div></section>
+{"".join(STORY)}
+<section class="sec price" id="price"><div class="in">
+  <img class="heromark sm" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="120" height="120">
+  <h2>30¢ per live product a month. $45 minimum.</h2>
+  <p class="sub">No contract: cancel anytime. You approve the plan on Shopify's own screen.</p>
+  <div class="acts">{install()}{WATCH}</div>
+</div></section>
+<dialog class="filmdlg" aria-label="Film"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><video controls playsinline preload="none"></video></div></dialog>
+<dialog class="picdlg" aria-label="Picture"><div class="dlgin"><button class="dlgx" type="button" aria-label="Close">✕ Close</button><img alt=""><div class="bigdraw" hidden></div></div></dialog>
 <script>
 (() => {{
-  const imgs = [...document.querySelectorAll("#screen img")], pages = [...document.querySelectorAll(".apage")],
-        dots = [...document.querySelectorAll(".dots button")], menu = [...document.querySelectorAll(".menu a")], ids = pages.map(p => p.id);
-  const MENU_OF = {{"product-page": "products"}};
-  let cur = 0;
-  function show(i, push) {{
-    cur = (i + pages.length) % pages.length;
-    imgs.forEach((im, k) => im.classList.toggle("on", k === cur));
-    pages.forEach((p, k) => p.classList.toggle("on", k === cur));
-    dots.forEach((d, k) => d.classList.toggle("on", k === cur));
-    const m = MENU_OF[ids[cur]] || ids[cur];
-    menu.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + m));
-    if (push) history.replaceState(null, "", cur ? "#" + ids[cur] : location.pathname);
-  }}
-  document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {{ e.preventDefault(); show(+a.dataset.go, true); }}));
-  document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => show(cur + +b.dataset.step, true)));
-  addEventListener("keydown", e => {{ if (dlg.open || /INPUT|TEXTAREA|SUMMARY/.test(document.activeElement.tagName)) return;
-    if (e.key === "ArrowRight") show(cur + 1, true); if (e.key === "ArrowLeft") show(cur - 1, true); }});
   const dlg = document.querySelector(".filmdlg"), v = dlg.querySelector("video");
   document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => {{
     v.replaceChildren(); v.src = b.dataset.film;
-    const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t);   // captions are in the picture; the track stays off, as on the old page
+    const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; v.appendChild(t);   // captions are in the picture; the track stays off
     dlg.showModal(); v.play();
   }}));
   const shut = () => {{ v.pause(); v.removeAttribute("src"); v.load(); dlg.close(); }};
   dlg.querySelector(".dlgx").addEventListener("click", shut);
-  dlg.addEventListener("click", e => {{ if (e.target === dlg) shut(); }});
+  dlg.addEventListener("click", e => {{ if (e.target === dlg || e.target === dlg.querySelector(".dlgin")) shut(); }});
   dlg.addEventListener("cancel", e => {{ e.preventDefault(); shut(); }});
-  const toQ = () => /^#(questions|about)$/.test(location.hash) && location.replace("/questions/");   // v4.18: Questions / About is its own page
-  toQ();
-  const fromHash = () => {{ const k = ids.indexOf(location.hash.slice(1)); if (k >= 0) {{ show(k, false); return true; }} return false; }};
-  if (!fromHash()) show(0, false);
-  else {{ const top = () => scrollTo(0, 0); top(); addEventListener("load", () => setTimeout(top, 0)); }}   // the admin is the top of the page
-  addEventListener("hashchange", () => {{ toQ(); if (fromHash()) scrollTo(0, 0); }});
-  document.querySelector(".brand")?.addEventListener("click", e => {{ e.preventDefault(); show(0, true); scrollTo({{top: 0, behavior: "smooth"}}); }});   // the mark always returns home (v4.17)
+  if (/^#(questions|about)$/.test(location.hash)) location.replace("/questions/");   // v4.18: Questions / About is its own page
 }})();
 </script>
 """ + FOOT
