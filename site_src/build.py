@@ -134,8 +134,11 @@ FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}
 #    storyboard v1.0 approved: "Yes, build it as v4.16"). Real screens of 6thSTAR in the Shopify admin of 6thstar-install-walk;
 #    the 6thSTAR menu in the picture is clickable. Every page's words are in the HTML (search engines, no script).
 ADMIN = [   # id, menu row y (CSS px of the 1456x829 admin), menu label, h, words, alt
-    ("install", 593, "Install", "Reduce returns, protect margins and build trust.",
-     "6thSTAR, the returns reduction add-on for Shopify stores. Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase, right under your review stars, so shoppers know what to expect when they buy.",
+    ("start", 0, "6thSTAR", "Reduce returns, protect margins and build trust.",   # v4.32: Tracy 2026-12-18 "the first page should be the same as the short video first page"
+     "6thSTAR, the returns reduction add-on for Shopify stores.",
+     "6thSTAR, the returns reduction add-on for Shopify stores"),
+    ("install", 593, "Install", "Five steps, then live",
+     "Stars tell what buyers said. Returns tell what they kept. 6thSTAR adds one true phrase beside your review stars, so shoppers know what to expect when they buy. Connect your store, choose your channels, read your creative brief and turn on the 6thSTAR.",
      "6thSTAR in the Shopify admin: the five setup steps, all live"),
     ("connectors", 623, "Live connectors", "What comes in",
      "Shopify brings in your catalog, orders and returns. Review, returns and survey apps sharpen what 6thSTAR finds. 6thSTAR only reads them; it never writes to them.",
@@ -186,7 +189,7 @@ HOME = head("6thSTAR — Reduce returns, protect margins and build trust. The re
   </div>
   <div class="screen" id="screen">
     {_adm_imgs()}
-    {"".join(_adm_hot(i, a) for i, a in enumerate(ADMIN) if a[0] != "product-page")}
+    {"".join(_adm_hot(i, a) for i, a in enumerate(ADMIN) if a[0] not in ("product-page", "start"))}
   </div>
   <nav class="menu" aria-label="6thSTAR in the Shopify admin">{"".join(f'<a href="#{k}" data-go="{[a[0] for a in ADMIN].index(k)}">{l}</a>' for k, l in _MENU)}</nav>
   <div class="side">
