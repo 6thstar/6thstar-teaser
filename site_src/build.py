@@ -156,7 +156,7 @@ FLY = lambda words, cls="": "".join(f'<span class="fly{cls}" style="--i:{i}">{w}
 FILM = lambda src, label, secs: (f'<button class="btn ghost" type="button" data-film="/assets/{src}.mp4" data-vtt="/assets/{src}.vtt" '
                                  f'aria-label="Play {label}">▶ {label} <span class="secs">{secs}</span></button>')
 WATCH = FILM("whole-story-v4-18", "Watch the 6thSTAR film", "53 s")
-HOWTO = FILM("app-store-film-v3-3", "How to install", "2:59")
+HOWTO = FILM("app-store-film-v3-4", "How it works in a Shopify store", "3:02")   # v4.36: the film Shopify has (submitted 2026-12-29); Judge.me Pending
 
 def shot(src, alt, w=1456, h=829):
     return f'<figure class="shot card"><img src="/assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></figure>'
@@ -180,7 +180,7 @@ STORY = [  # (path, kicker, h, body, pic, acts)
         + P("You read every 6thSTAR phrase before you turn 6thSTAR on."),
         shot("admin-products-v4-32.jpg", "6thSTAR Live products in the Shopify admin: what 6thSTAR found for the boot, and its phrase")),
     pg("live-connectors/", "What it reads · Live connectors", "Checked against your returns, reviews and over 100 signals.",
-        P("Shopify brings in your products, orders and returns. Your review app adds what buyers said. 6thSTAR only reads them. It never writes to them."),
+        P("Shopify brings in your products, orders and returns. Your review app adds what buyers said, where 6thSTAR can read it. 6thSTAR only reads them. It never writes to them."),
         shot("admin-connectors-v4-36.jpg", "6thSTAR Live connectors: Shopify connected, review apps pending")),
     pg("live-channels/", "Where it goes · Live channels", "Shared with every channel you choose.",
         P("Your product pages first. Then AI shoppers, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and more, each only when you say so. You preview first."),
