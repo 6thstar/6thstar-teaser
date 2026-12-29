@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.35"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.36"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -181,7 +181,7 @@ STORY = [  # (path, kicker, h, body, pic, acts)
         shot("admin-products-v4-32.jpg", "6thSTAR Live products in the Shopify admin: what 6thSTAR found for the boot, and its phrase")),
     pg("live-connectors/", "What it reads · Live connectors", "Checked against your returns, reviews and over 100 signals.",
         P("Shopify brings in your products, orders and returns. Your review app adds what buyers said. 6thSTAR only reads them. It never writes to them."),
-        shot("admin-connectors-v4-32.jpg", "6thSTAR Live connectors: Shopify and Judge.me connected")),
+        shot("admin-connectors-v4-36.jpg", "6thSTAR Live connectors: Shopify connected, review apps pending")),
     pg("live-channels/", "Where it goes · Live channels", "Shared with every channel you choose.",
         P("Your product pages first. Then AI shoppers, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and more, each only when you say so. You preview first."),
         shot("admin-channels-v4-32.jpg", "6thSTAR Live channels: product pages on, and the other channels you can activate")),
