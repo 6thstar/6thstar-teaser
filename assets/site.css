@@ -344,3 +344,5 @@ html{zoom:1}
   .pane{padding:12px}.card.page{padding:24px 20px 18px}.card.page h1{font-size:30px}.herobody h1{font-size:32px}
   .pn{flex-direction:column-reverse}.pn .btn{text-align:center}
 }
+/* v4.37: on a phone a long button wraps inside its card (the v3.4 film button ran past the edge) */
+@media (max-width:600px){.acts .btn{white-space:normal;max-width:100%;box-sizing:border-box;height:auto;text-align:center}}
