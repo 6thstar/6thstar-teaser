@@ -7,7 +7,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = "trosen@rosengroup.us"         # Script v2.0: the contact email, for now (everywhere, the setup guides too: Tracy 2026-11-27)
-VERSION = "v4.38"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
+VERSION = "v4.39"   # shown in the footer on every page (Tracy 2026-11-27); bump with every release
 # Terms and Privacy (CC_MD_App_Store_Submission_Prep_v1_0 §6; Earl 2026-11-30: "publish the Terms and the Privacy Policy now, as they
 # are; counsel finalizes later"). The version whose texts are at site_src/legal/terms_v{LEGAL}.html and privacy_v{LEGAL}.html: /terms
 # and /privacy carry them, the footer links them, the sitemap lists them, search may index them. None = placeholders, unlinked.
@@ -186,7 +186,7 @@ STORY = [  # (path, kicker, h, body, pic, acts)
         P("Your product pages first. Then AI shoppers, Google &amp; YouTube, Facebook &amp; Instagram Shop, TikTok Shop and more, each only when you say so. You preview first."),
         shot("admin-channels-v4-32.jpg", "6thSTAR Live channels: product pages on, and the other channels you can activate")),
     pg("install/", "Setup · Install", "Five steps, inside your Shopify admin.",
-        P("Approve the plan on Shopify's own screen. Connect your store, choose your channels, confirm your creative brief, read the phrases, then turn on the 6thSTAR."),
+        P("Confirm your creative brief and preview 3 free 6thSTAR phrases. Approve the plan on Shopify's own screen. Choose your channels, read your phrases, then turn on the 6thSTAR."),
         shot("admin-install-v4-32.jpg", "6thSTAR Install in the Shopify admin: five of five steps, all live"), acts=HOWTO),
     pg("settings/", "You stay in control · Settings", "Your store, your rules.",
         P("Choose when 6thSTAR speaks, whether new phrases go out by themselves, and which products carry 6thSTAR. Hide 6thSTAR on any product, at any time."),
@@ -242,7 +242,7 @@ PRICE = head("6thSTAR — Price", "30¢ per live product a month. $45 minimum. N
   <img class="heromark sm" src="/assets/6thstar-mark.png" alt="6thSTAR™" width="120" height="120">
   <p class="kick">Price</p>
   <h1>30¢ per live product a month. $45 minimum.</h1>
-  <p class="for">No contract: cancel anytime. You approve the plan on Shopify's own screen.</p>
+  <p class="for">Preview 3 free 6thSTAR phrases before you pay. Then you approve the plan on Shopify's own screen. No contract: cancel anytime.</p>
   <div class="acts">{install()}{WATCH}</div>
 </div>{pn("price/")}</section>
 """ + FOOT
